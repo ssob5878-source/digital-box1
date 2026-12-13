@@ -32,6 +32,8 @@ def audit(d,actor,action,oid):d.execute('INSERT INTO audit(actor,action,subject,
 class HTTPError(Exception):
  def __init__(self,status,message):self.status=status;self.message=message
 class H(BaseHTTPRequestHandler):
+ def setup(self):
+  super().setup();self.connection.settimeout(15)
  def log_message(self,*a): pass # do not log download tokens or personal information
  def send(self,status,body,typ='application/json; charset=utf-8',extra=None):
   if isinstance(body,dict) or isinstance(body,list):body=json.dumps(body,ensure_ascii=False).encode()
@@ -63,9 +65,14 @@ class H(BaseHTTPRequestHandler):
  def body(self):
   if self.headers.get('Origin')!=ORIGIN:self.fail(403,'Origin rejected')
   if self.headers.get('Content-Type','').split(';')[0]!='application/json':self.fail(415,'JSON required')
-  n=int(self.headers.get('Content-Length','0'))
+  if self.headers.get('Transfer-Encoding') is not None:self.fail(400,'Transfer encoding unsupported')
+  lengths=self.headers.get_all('Content-Length') or []
+  if len(lengths)!=1 or not re.fullmatch(r'[0-9]{1,10}',lengths[0]):self.fail(400,'Invalid content length')
+  n=int(lengths[0])
   if not 0<n<=24000:self.fail(413,'Invalid body size')
-  x=json.loads(self.rfile.read(n));
+  raw=self.rfile.read(n)
+  if len(raw)!=n:self.fail(400,'Incomplete request')
+  x=json.loads(raw);
   if not isinstance(x,dict):self.fail(400,'Invalid body')
   return x
  def get(self,p):
@@ -166,6 +173,7 @@ class H(BaseHTTPRequestHandler):
    self.fail(404,'Unknown endpoint')
  def dispatch(self,method):
   try:
+   if self.headers.get('Host')!=urlsplit(ORIGIN).netloc:self.fail(403,'Host rejected')
    self.rate('general',240);p=unquote(urlsplit(self.path).path)
    if method=='GET':self.get(p)
    else:self.post(p,self.body())
