@@ -117,7 +117,9 @@ class H(BaseHTTPRequestHandler):
  def post(self,p,b):
   with con() as d:
    if p in ('/api/register','/api/login'):
-    self.rate('auth',8);email=str(b.get('email','')).strip().lower();pw=str(b.get('password',''))
+    self.rate('auth',8);email=b.get('email');pw=b.get('password')
+    if not isinstance(email,str) or not isinstance(pw,str):self.fail(400,'Invalid email or password (12+ characters)')
+    email=email.strip().lower()
     if not re.fullmatch(r'[^\s@]{1,100}@[^\s@]{1,140}\.[^\s@]{1,30}',email) or not 12<=len(pw)<=128:self.fail(400,'Invalid email or password (12+ characters)')
     if p.endswith('register'):
      uid=token();salt=secrets.token_hex(16)
