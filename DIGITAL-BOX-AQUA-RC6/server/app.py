@@ -125,7 +125,10 @@ class H(BaseHTTPRequestHandler):
      except sqlite3.IntegrityError:self.fail(409,'Account already exists')
     else:
      u=d.execute('SELECT * FROM users WHERE email=?',(email,)).fetchone()
-     if not u or not hmac.compare_digest(u['password'],password(pw,u['salt'])):self.fail(401,'Invalid credentials')
+     # Always perform the expensive password check, even for an unknown account.
+     candidate=password(pw,u['salt'] if u else '00'*16)
+     valid=hmac.compare_digest(u['password'] if u else '0'*128,candidate)
+     if not u or not valid:self.fail(401,'Invalid credentials')
      uid=u['id']
     d.execute('DELETE FROM sessions WHERE expires<=?',(now(),))
     t=token();d.execute('INSERT INTO sessions VALUES(?,?,?)',(sha(t),uid,now()+86400));d.commit();return self.send(200,{'ok':True},extra={'Set-Cookie':self.cookie(t,86400)})
