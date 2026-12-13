@@ -1,0 +1,50 @@
+PASS focus overdue
+PASS focus task completion
+PASS focus habit completion
+PASS focus separate habit dates
+PASS focus today unchanged
+PASS focus filter
+PASS focus JSON export
+PASS focus valid import
+PASS focus invalid import preserves data
+PASS engineering ohm
+PASS engineering power
+PASS engineering pressure
+PASS engineering speed
+PASS engineering torque
+PASS engineering density
+PASS engineering flow
+PASS engineering energy
+PASS engineering zero denominator
+PASS web English LTR
+PASS web local-only form
+PASS web draft download
+PASS web Arabic RTL
+PASS web mobile no overflow
+PASS ai original item count
+PASS workflow original item count
+PASS brand SVG count
+PASS brand/aqua-identity-board.svg valid XML
+PASS brand/aqua.svg valid XML
+PASS brand/coral-identity-board.svg valid XML
+PASS brand/coral.svg valid XML
+PASS brand/indigo-identity-board.svg valid XML
+PASS brand/indigo.svg valid XML
+PASS brand/olive-identity-board.svg valid XML
+PASS brand/olive.svg valid XML
+PASS brand all SVGs render
+PASS content SVG count
+PASS content/carousel-01.svg valid XML
+PASS content/carousel-02.svg valid XML
+PASS content/carousel-03.svg valid XML
+PASS content/post-01.svg valid XML
+PASS content/post-02.svg valid XML
+PASS content/post-03.svg valid XML
+PASS content/post-04.svg valid XML
+PASS content/post-05.svg valid XML
+PASS content/post-06.svg valid XML
+PASS content/story-01.svg valid XML
+PASS content/story-02.svg valid XML
+PASS content/story-03.svg valid XML
+PASS content all SVGs render
+PASS no JavaScript errors: []

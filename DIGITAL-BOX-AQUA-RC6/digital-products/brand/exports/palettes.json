@@ -1,0 +1,30 @@
+[
+  {
+    "name": "aqua",
+    "primary": "#82CDD2",
+    "action": "#096B76",
+    "text": "#103C48",
+    "background": "#F5FBFC"
+  },
+  {
+    "name": "olive",
+    "primary": "#A8C09A",
+    "action": "#3D6449",
+    "text": "#203B30",
+    "background": "#FAFBF6"
+  },
+  {
+    "name": "coral",
+    "primary": "#F1B7A4",
+    "action": "#A64D40",
+    "text": "#442F32",
+    "background": "#FFF7F3"
+  },
+  {
+    "name": "indigo",
+    "primary": "#B8B5E9",
+    "action": "#52539A",
+    "text": "#252A54",
+    "background": "#F6F6FF"
+  }
+]

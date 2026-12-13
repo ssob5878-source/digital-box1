@@ -1,0 +1,59 @@
+{
+  "id": "content",
+  "slug": "content",
+  "name": "استوديو صناعة المحتوى",
+  "name_en": "Content Studio",
+  "category": "التصميم",
+  "tags": [
+    "التصميم",
+    "عربي",
+    "رقمي"
+  ],
+  "audience": "التصميم",
+  "description": "12 تصميم SVG أصليًا: 6 منشورات و3 قصص و3 شرائح، وتقويم 30 يومًا.",
+  "long_description": "قوالب قابلة للتحرير، وموجز حملة قابل للتعبئة. النصوص أمثلة، لا ادعاءات عن نتائج حقيقية.",
+  "price_cents": 699,
+  "currency": "USD",
+  "license": "Single purchaser commercial use",
+  "version": "1.1.0",
+  "status": "staging_review",
+  "requirements": "متصفح حديث ومحرر نصوص؛ محرر SVG عند وجود تصاميم متجهة.",
+  "contents": [
+    "exports/calendar.csv",
+    "exports/campaign-brief.md",
+    "exports/carousel-01.svg",
+    "exports/carousel-02.svg",
+    "exports/carousel-03.svg",
+    "exports/post-01.svg",
+    "exports/post-02.svg",
+    "exports/post-03.svg",
+    "exports/post-04.svg",
+    "exports/post-05.svg",
+    "exports/post-06.svg",
+    "exports/story-01.svg",
+    "exports/story-02.svg",
+    "exports/story-03.svg"
+  ],
+  "features": [
+    "12 تصميم SVG أصليًا: 6 منشورات و3 قصص و3 شرائح، وتقويم 30 يومًا.",
+    "ترخيص ودليل استخدام",
+    "معاينات من المحتوى"
+  ],
+  "faq": "docs/FAQ.md",
+  "changelog": "docs/CHANGELOG.md",
+  "usage_policy": "LICENSE.txt",
+  "seo": {
+    "title": "استوديو صناعة المحتوى | DIGITAL BOX",
+    "description": "12 تصميم SVG أصليًا: 6 منشورات و3 قصص و3 شرائح، وتقويم 30 يومًا.",
+    "og_image": "/previews/content/cover.svg"
+  },
+  "previews": {
+    "cover": "/previews/content/cover.svg",
+    "thumbnail": "/previews/content/thumbnail.svg",
+    "sample": "/previews/content/sample.html",
+    "screenshot": "/previews/content/screenshot.png"
+  },
+  "color": "#996abb",
+  "dark": "#103c48",
+  "tint": "#d9f3f4"
+}

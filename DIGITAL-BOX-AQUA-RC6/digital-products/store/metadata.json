@@ -1,0 +1,49 @@
+{
+  "id": "store",
+  "slug": "store",
+  "name": "مدير المتجر والمخزون",
+  "name_en": "Store Manager",
+  "category": "الأعمال",
+  "tags": [
+    "الأعمال",
+    "عربي",
+    "رقمي"
+  ],
+  "audience": "الأعمال",
+  "description": "إدارة المخزون والطلبات وقيمة الأصناف بالتكلفة وتنبيه الرصيد السالب.",
+  "long_description": "جدول Excel مع تكلفة وسعر بيع وقيمة مخزون؛ نموذج فاتورة محلي. مثال قيمة المخزون 286 من صنفين.",
+  "price_cents": 799,
+  "currency": "USD",
+  "license": "Single purchaser commercial use",
+  "version": "1.1.0",
+  "status": "staging_review",
+  "requirements": "متصفح حديث ومحرر نصوص؛ Excel أو تطبيق متوافق مع XLSX. CSV للبيانات دون الصيغ.",
+  "contents": [
+    "exports/Orders.csv",
+    "exports/Stock.csv",
+    "exports/inventory.xlsx",
+    "exports/invoice.html"
+  ],
+  "features": [
+    "إدارة المخزون والطلبات وقيمة الأصناف بالتكلفة وتنبيه الرصيد السالب.",
+    "ترخيص ودليل استخدام",
+    "معاينات من المحتوى"
+  ],
+  "faq": "docs/FAQ.md",
+  "changelog": "docs/CHANGELOG.md",
+  "usage_policy": "LICENSE.txt",
+  "seo": {
+    "title": "مدير المتجر والمخزون | DIGITAL BOX",
+    "description": "إدارة المخزون والطلبات وقيمة الأصناف بالتكلفة وتنبيه الرصيد السالب.",
+    "og_image": "/previews/store/cover.svg"
+  },
+  "previews": {
+    "cover": "/previews/store/cover.svg",
+    "thumbnail": "/previews/store/thumbnail.svg",
+    "sample": "/previews/store/sample.html",
+    "screenshot": "/previews/store/screenshot.png"
+  },
+  "color": "#258b86",
+  "dark": "#103c48",
+  "tint": "#d9f3f4"
+}

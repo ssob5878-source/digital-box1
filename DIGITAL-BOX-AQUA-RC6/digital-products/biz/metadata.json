@@ -1,0 +1,49 @@
+{
+  "id": "biz",
+  "slug": "biz",
+  "name": "صندوق إدارة الأعمال",
+  "name_en": "Business Pro",
+  "category": "الأعمال",
+  "tags": [
+    "الأعمال",
+    "عربي",
+    "رقمي"
+  ],
+  "audience": "الأعمال",
+  "description": "إدارة مبيعات ومصروفات ونقد، مع مؤشرات هوامش الربح.",
+  "long_description": "مثال تعليمي: إيراد 130، ربح قبل الضريبة 66، هامش إجمالي 60%، حركة نقدية صافية 50.",
+  "price_cents": 999,
+  "currency": "USD",
+  "license": "Single purchaser commercial use",
+  "version": "1.1.0",
+  "status": "staging_review",
+  "requirements": "متصفح حديث ومحرر نصوص؛ Excel أو تطبيق متوافق مع XLSX. CSV للبيانات دون الصيغ.",
+  "contents": [
+    "exports/Cash.csv",
+    "exports/Expenses.csv",
+    "exports/Sales.csv",
+    "exports/business.xlsx"
+  ],
+  "features": [
+    "إدارة مبيعات ومصروفات ونقد، مع مؤشرات هوامش الربح.",
+    "ترخيص ودليل استخدام",
+    "معاينات من المحتوى"
+  ],
+  "faq": "docs/FAQ.md",
+  "changelog": "docs/CHANGELOG.md",
+  "usage_policy": "LICENSE.txt",
+  "seo": {
+    "title": "صندوق إدارة الأعمال | DIGITAL BOX",
+    "description": "إدارة مبيعات ومصروفات ونقد، مع مؤشرات هوامش الربح.",
+    "og_image": "/previews/biz/cover.svg"
+  },
+  "previews": {
+    "cover": "/previews/biz/cover.svg",
+    "thumbnail": "/previews/biz/thumbnail.svg",
+    "sample": "/previews/biz/sample.html",
+    "screenshot": "/previews/biz/screenshot.png"
+  },
+  "color": "#5c64ac",
+  "dark": "#103c48",
+  "tint": "#d9f3f4"
+}

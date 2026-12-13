@@ -1,0 +1,46 @@
+{
+  "id": "web",
+  "slug": "web",
+  "name": "حزمة بداية المواقع",
+  "name_en": "Web Starter Kit",
+  "category": "تطوير المواقع",
+  "tags": [
+    "تطوير المواقع",
+    "عربي",
+    "رقمي"
+  ],
+  "audience": "تطوير المواقع",
+  "description": "قالب موقع تعريفي متجاوب ثنائي اللغة مع مسودة تواصل قابلة للتنزيل.",
+  "long_description": "RTL/LTR، قائمة وخدمات ونموذج JSON محلي؛ لا إرسال حقيقي ولا خادم مضمّن.",
+  "price_cents": 899,
+  "currency": "USD",
+  "license": "Single purchaser commercial use",
+  "version": "1.1.0",
+  "status": "staging_review",
+  "requirements": "متصفح حديث ومحرر نصوص؛ محرر SVG عند وجود تصاميم متجهة.",
+  "contents": [
+    "exports/index.html"
+  ],
+  "features": [
+    "قالب موقع تعريفي متجاوب ثنائي اللغة مع مسودة تواصل قابلة للتنزيل.",
+    "ترخيص ودليل استخدام",
+    "معاينات من المحتوى"
+  ],
+  "faq": "docs/FAQ.md",
+  "changelog": "docs/CHANGELOG.md",
+  "usage_policy": "LICENSE.txt",
+  "seo": {
+    "title": "حزمة بداية المواقع | DIGITAL BOX",
+    "description": "قالب موقع تعريفي متجاوب ثنائي اللغة مع مسودة تواصل قابلة للتنزيل.",
+    "og_image": "/previews/web/cover.svg"
+  },
+  "previews": {
+    "cover": "/previews/web/cover.svg",
+    "thumbnail": "/previews/web/thumbnail.svg",
+    "sample": "/previews/web/sample.html",
+    "screenshot": "/previews/web/screenshot.png"
+  },
+  "color": "#6172ad",
+  "dark": "#103c48",
+  "tint": "#d9f3f4"
+}

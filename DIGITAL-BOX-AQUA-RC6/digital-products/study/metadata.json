@@ -1,0 +1,49 @@
+{
+  "id": "study",
+  "slug": "study",
+  "name": "مساعد الطالب الذكي",
+  "name_en": "Student Pro",
+  "category": "الطلاب",
+  "tags": [
+    "الطلاب",
+    "عربي",
+    "رقمي"
+  ],
+  "audience": "الطلاب",
+  "description": "متابعة المهام والمراجعة والدرجات مع تحقق من الأوزان والدرجات.",
+  "long_description": "مثال مادة واحدة: مجموع الأوزان 100، الدرجة 79.5؛ الدرجة غير الصالحة لا تدخل المجموع.",
+  "price_cents": 499,
+  "currency": "USD",
+  "license": "Single purchaser commercial use",
+  "version": "1.1.0",
+  "status": "staging_review",
+  "requirements": "متصفح حديث ومحرر نصوص؛ Excel أو تطبيق متوافق مع XLSX. CSV للبيانات دون الصيغ.",
+  "contents": [
+    "exports/Grades.csv",
+    "exports/Review.csv",
+    "exports/Tasks.csv",
+    "exports/student.xlsx"
+  ],
+  "features": [
+    "متابعة المهام والمراجعة والدرجات مع تحقق من الأوزان والدرجات.",
+    "ترخيص ودليل استخدام",
+    "معاينات من المحتوى"
+  ],
+  "faq": "docs/FAQ.md",
+  "changelog": "docs/CHANGELOG.md",
+  "usage_policy": "LICENSE.txt",
+  "seo": {
+    "title": "مساعد الطالب الذكي | DIGITAL BOX",
+    "description": "متابعة المهام والمراجعة والدرجات مع تحقق من الأوزان والدرجات.",
+    "og_image": "/previews/study/cover.svg"
+  },
+  "previews": {
+    "cover": "/previews/study/cover.svg",
+    "thumbnail": "/previews/study/thumbnail.svg",
+    "sample": "/previews/study/sample.html",
+    "screenshot": "/previews/study/screenshot.png"
+  },
+  "color": "#268d7f",
+  "dark": "#103c48",
+  "tint": "#d9f3f4"
+}

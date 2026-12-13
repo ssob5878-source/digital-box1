@@ -1,0 +1,10 @@
+data/
+.env
+__pycache__/
+backups/
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm

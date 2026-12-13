@@ -1,0 +1,7 @@
+test_01_all_products_and_security (__main__.Flow.test_01_all_products_and_security) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 2.399s
+
+OK
+PASS: 12 package hashes and downloads, 48 preview routes, order total/coupon, account isolation, no pre-payment download, admin access, cross-origin rejection, link expiry/reissue/limits, revocation, persistence

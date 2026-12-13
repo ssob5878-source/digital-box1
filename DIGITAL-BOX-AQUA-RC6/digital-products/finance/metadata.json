@@ -1,0 +1,49 @@
+{
+  "id": "finance",
+  "slug": "finance",
+  "name": "مخطط الميزانية",
+  "name_en": "Finance Planner",
+  "category": "الإنتاجية",
+  "tags": [
+    "الإنتاجية",
+    "عربي",
+    "رقمي"
+  ],
+  "audience": "الإنتاجية",
+  "description": "ميزانية وادخار ومؤشرات نسبة الإنفاق والفائض وتحقيق الأهداف.",
+  "long_description": "مثال دخل 600 وفعلي 425 وفائض 175؛ نسبة إنجاز هدف 20%.",
+  "price_cents": 499,
+  "currency": "USD",
+  "license": "Single purchaser commercial use",
+  "version": "1.1.0",
+  "status": "staging_review",
+  "requirements": "متصفح حديث ومحرر نصوص؛ Excel أو تطبيق متوافق مع XLSX. CSV للبيانات دون الصيغ.",
+  "contents": [
+    "exports/Budget.csv",
+    "exports/Goals.csv",
+    "exports/Income.csv",
+    "exports/budget.xlsx"
+  ],
+  "features": [
+    "ميزانية وادخار ومؤشرات نسبة الإنفاق والفائض وتحقيق الأهداف.",
+    "ترخيص ودليل استخدام",
+    "معاينات من المحتوى"
+  ],
+  "faq": "docs/FAQ.md",
+  "changelog": "docs/CHANGELOG.md",
+  "usage_policy": "LICENSE.txt",
+  "seo": {
+    "title": "مخطط الميزانية | DIGITAL BOX",
+    "description": "ميزانية وادخار ومؤشرات نسبة الإنفاق والفائض وتحقيق الأهداف.",
+    "og_image": "/previews/finance/cover.svg"
+  },
+  "previews": {
+    "cover": "/previews/finance/cover.svg",
+    "thumbnail": "/previews/finance/thumbnail.svg",
+    "sample": "/previews/finance/sample.html",
+    "screenshot": "/previews/finance/screenshot.png"
+  },
+  "color": "#317d73",
+  "dark": "#103c48",
+  "tint": "#d9f3f4"
+}

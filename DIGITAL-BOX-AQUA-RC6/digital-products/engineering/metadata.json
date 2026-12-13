@@ -1,0 +1,48 @@
+{
+  "id": "engineering",
+  "slug": "engineering",
+  "name": "أدوات المهندسين",
+  "name_en": "Engineering Kit",
+  "category": "الطلاب",
+  "tags": [
+    "الطلاب",
+    "عربي",
+    "رقمي"
+  ],
+  "audience": "الطلاب",
+  "description": "8 حسابات هندسية تعليمية مع تحقق من القيم والوحدات والافتراضات.",
+  "long_description": "قانون أوم والقدرة والضغط والسرعة والعزم والكثافة والتدفق والطاقة؛ سجلات قياس ومتطلبات.",
+  "price_cents": 599,
+  "currency": "USD",
+  "license": "Single purchaser commercial use",
+  "version": "1.1.0",
+  "status": "staging_review",
+  "requirements": "متصفح حديث ومحرر نصوص؛ محرر SVG عند وجود تصاميم متجهة.",
+  "contents": [
+    "exports/calculator.html",
+    "exports/measurements.csv",
+    "exports/requirements.csv"
+  ],
+  "features": [
+    "8 حسابات هندسية تعليمية مع تحقق من القيم والوحدات والافتراضات.",
+    "ترخيص ودليل استخدام",
+    "معاينات من المحتوى"
+  ],
+  "faq": "docs/FAQ.md",
+  "changelog": "docs/CHANGELOG.md",
+  "usage_policy": "LICENSE.txt",
+  "seo": {
+    "title": "أدوات المهندسين | DIGITAL BOX",
+    "description": "8 حسابات هندسية تعليمية مع تحقق من القيم والوحدات والافتراضات.",
+    "og_image": "/previews/engineering/cover.svg"
+  },
+  "previews": {
+    "cover": "/previews/engineering/cover.svg",
+    "thumbnail": "/previews/engineering/thumbnail.svg",
+    "sample": "/previews/engineering/sample.html",
+    "screenshot": "/previews/engineering/screenshot.png"
+  },
+  "color": "#40739a",
+  "dark": "#103c48",
+  "tint": "#d9f3f4"
+}

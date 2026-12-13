@@ -1,0 +1,47 @@
+{
+  "id": "ai",
+  "slug": "ai",
+  "name": "مكتبة الذكاء الاصطناعي",
+  "name_en": "AI Prompt Studio",
+  "category": "الذكاء الاصطناعي",
+  "tags": [
+    "الذكاء الاصطناعي",
+    "عربي",
+    "رقمي"
+  ],
+  "audience": "الذكاء الاصطناعي",
+  "description": "32 أمرًا عربيًا محفوظًا ومنظمًا مع 32 مثالًا ومعيار قبول.",
+  "long_description": "أوامر Markdown وJSON؛ أمثلة توضح المدخلات والمخرجات المطلوبة. لم تُختبر مخرجات نموذج خارجي.",
+  "price_cents": 699,
+  "currency": "USD",
+  "license": "Single purchaser commercial use",
+  "version": "1.1.0",
+  "status": "staging_review",
+  "requirements": "متصفح حديث ومحرر نصوص؛ محرر SVG عند وجود تصاميم متجهة.",
+  "contents": [
+    "exports/prompts.json",
+    "exports/prompts.md"
+  ],
+  "features": [
+    "32 أمرًا عربيًا محفوظًا ومنظمًا مع 32 مثالًا ومعيار قبول.",
+    "ترخيص ودليل استخدام",
+    "معاينات من المحتوى"
+  ],
+  "faq": "docs/FAQ.md",
+  "changelog": "docs/CHANGELOG.md",
+  "usage_policy": "LICENSE.txt",
+  "seo": {
+    "title": "مكتبة الذكاء الاصطناعي | DIGITAL BOX",
+    "description": "32 أمرًا عربيًا محفوظًا ومنظمًا مع 32 مثالًا ومعيار قبول.",
+    "og_image": "/previews/ai/cover.svg"
+  },
+  "previews": {
+    "cover": "/previews/ai/cover.svg",
+    "thumbnail": "/previews/ai/thumbnail.svg",
+    "sample": "/previews/ai/sample.html",
+    "screenshot": "/previews/ai/screenshot.png"
+  },
+  "color": "#168b9a",
+  "dark": "#103c48",
+  "tint": "#d9f3f4"
+}

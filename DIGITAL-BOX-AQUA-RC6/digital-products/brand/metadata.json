@@ -1,0 +1,59 @@
+{
+  "id": "brand",
+  "slug": "brand",
+  "name": "حزمة الهوية البصرية",
+  "name_en": "Brand Kit",
+  "category": "التصميم",
+  "tags": [
+    "التصميم",
+    "عربي",
+    "رقمي"
+  ],
+  "audience": "التصميم",
+  "description": "4 لوحات ألوان CSS/SVG/JSON و4 لوحات بناء هوية ودليل قابل للتعبئة.",
+  "long_description": "أمثلة هندسية غير حصرية، وليست علامات مسجلة أو شعارات حصرية.",
+  "price_cents": 599,
+  "currency": "USD",
+  "license": "Single purchaser commercial use",
+  "version": "1.1.0",
+  "status": "staging_review",
+  "requirements": "متصفح حديث ومحرر نصوص؛ محرر SVG عند وجود تصاميم متجهة.",
+  "contents": [
+    "exports/aqua-identity-board.svg",
+    "exports/aqua.css",
+    "exports/aqua.svg",
+    "exports/brand-guidelines-template.md",
+    "exports/coral-identity-board.svg",
+    "exports/coral.css",
+    "exports/coral.svg",
+    "exports/indigo-identity-board.svg",
+    "exports/indigo.css",
+    "exports/indigo.svg",
+    "exports/olive-identity-board.svg",
+    "exports/olive.css",
+    "exports/olive.svg",
+    "exports/palettes.json"
+  ],
+  "features": [
+    "4 لوحات ألوان CSS/SVG/JSON و4 لوحات بناء هوية ودليل قابل للتعبئة.",
+    "ترخيص ودليل استخدام",
+    "معاينات من المحتوى"
+  ],
+  "faq": "docs/FAQ.md",
+  "changelog": "docs/CHANGELOG.md",
+  "usage_policy": "LICENSE.txt",
+  "seo": {
+    "title": "حزمة الهوية البصرية | DIGITAL BOX",
+    "description": "4 لوحات ألوان CSS/SVG/JSON و4 لوحات بناء هوية ودليل قابل للتعبئة.",
+    "og_image": "/previews/brand/cover.svg"
+  },
+  "previews": {
+    "cover": "/previews/brand/cover.svg",
+    "thumbnail": "/previews/brand/thumbnail.svg",
+    "sample": "/previews/brand/sample.html",
+    "screenshot": "/previews/brand/screenshot.png"
+  },
+  "color": "#288aa1",
+  "dark": "#103c48",
+  "tint": "#d9f3f4"
+}

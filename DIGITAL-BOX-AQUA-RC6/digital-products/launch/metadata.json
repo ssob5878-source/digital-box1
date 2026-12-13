@@ -1,0 +1,49 @@
+{
+  "id": "launch",
+  "slug": "launch",
+  "name": "صندوق انطلاقة مشروع",
+  "name_en": "Launch Box",
+  "category": "الأعمال",
+  "tags": [
+    "الأعمال",
+    "عربي",
+    "رقمي"
+  ],
+  "audience": "الأعمال",
+  "description": "حساب نقطة التعادل وهامش المساهمة وسيناريو مبيعات وخطة إطلاق.",
+  "long_description": "ملف XLSX يوضح عدم إمكان التعادل عند هامش غير موجب؛ مثال ثابت 100 ومساهمة 10 وتعادل 10 وحدات.",
+  "price_cents": 799,
+  "currency": "USD",
+  "license": "Single purchaser commercial use",
+  "version": "1.1.0",
+  "status": "staging_review",
+  "requirements": "متصفح حديث ومحرر نصوص؛ Excel أو تطبيق متوافق مع XLSX. CSV للبيانات دون الصيغ.",
+  "contents": [
+    "exports/Costs.csv",
+    "exports/Unit.csv",
+    "exports/experiments.csv",
+    "exports/launch.xlsx"
+  ],
+  "features": [
+    "حساب نقطة التعادل وهامش المساهمة وسيناريو مبيعات وخطة إطلاق.",
+    "ترخيص ودليل استخدام",
+    "معاينات من المحتوى"
+  ],
+  "faq": "docs/FAQ.md",
+  "changelog": "docs/CHANGELOG.md",
+  "usage_policy": "LICENSE.txt",
+  "seo": {
+    "title": "صندوق انطلاقة مشروع | DIGITAL BOX",
+    "description": "حساب نقطة التعادل وهامش المساهمة وسيناريو مبيعات وخطة إطلاق.",
+    "og_image": "/previews/launch/cover.svg"
+  },
+  "previews": {
+    "cover": "/previews/launch/cover.svg",
+    "thumbnail": "/previews/launch/thumbnail.svg",
+    "sample": "/previews/launch/sample.html",
+    "screenshot": "/previews/launch/screenshot.png"
+  },
+  "color": "#c98267",
+  "dark": "#103c48",
+  "tint": "#d9f3f4"
+}

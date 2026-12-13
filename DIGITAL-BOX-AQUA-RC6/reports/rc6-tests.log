@@ -1,0 +1,11 @@
+test_01_all_products_and_security (test_flow.Flow.test_01_all_products_and_security) ... ok
+test_01_all_products_and_security (__main__.RC6.test_01_all_products_and_security) ... ok
+test_02_retry_receipts_summary_and_backup (__main__.RC6.test_02_retry_receipts_summary_and_backup) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 6.504s
+
+OK
+PASS: 12 package hashes and downloads, 48 preview routes, order total/coupon, account isolation, no pre-payment download, admin access, cross-origin rejection, link expiry/reissue/limits, revocation, persistence
+PASS: 12 package hashes and downloads, 48 preview routes, order total/coupon, account isolation, no pre-payment download, admin access, cross-origin rejection, link expiry/reissue/limits, revocation, persistence
+PASS: idempotent retry, cart conflict, per-account key scope, receipt access/revocation, admin summary, consistent backup, production and nonloopback startup rejection

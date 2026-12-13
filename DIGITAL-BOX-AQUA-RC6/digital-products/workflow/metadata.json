@@ -1,0 +1,50 @@
+{
+  "id": "workflow",
+  "slug": "workflow",
+  "name": "مسارات الذكاء الاصطناعي",
+  "name_en": "AI Workflow Pro",
+  "category": "الذكاء الاصطناعي",
+  "tags": [
+    "الذكاء الاصطناعي",
+    "عربي",
+    "رقمي"
+  ],
+  "audience": "الذكاء الاصطناعي",
+  "description": "8 مسارات عمل تشغيلية مع أمثلة ومعايير قبول ومعالجة تعثر.",
+  "long_description": "يتضمن playbook.md وplaybook.json إلى جانب المسارات الأصلية وسجل الجودة CSV.",
+  "price_cents": 599,
+  "currency": "USD",
+  "license": "Single purchaser commercial use",
+  "version": "1.1.0",
+  "status": "staging_review",
+  "requirements": "متصفح حديث ومحرر نصوص؛ محرر SVG عند وجود تصاميم متجهة.",
+  "contents": [
+    "exports/playbook.json",
+    "exports/playbook.md",
+    "exports/quality-log.csv",
+    "exports/workflows.json",
+    "exports/workflows.md"
+  ],
+  "features": [
+    "8 مسارات عمل تشغيلية مع أمثلة ومعايير قبول ومعالجة تعثر.",
+    "ترخيص ودليل استخدام",
+    "معاينات من المحتوى"
+  ],
+  "faq": "docs/FAQ.md",
+  "changelog": "docs/CHANGELOG.md",
+  "usage_policy": "LICENSE.txt",
+  "seo": {
+    "title": "مسارات الذكاء الاصطناعي | DIGITAL BOX",
+    "description": "8 مسارات عمل تشغيلية مع أمثلة ومعايير قبول ومعالجة تعثر.",
+    "og_image": "/previews/workflow/cover.svg"
+  },
+  "previews": {
+    "cover": "/previews/workflow/cover.svg",
+    "thumbnail": "/previews/workflow/thumbnail.svg",
+    "sample": "/previews/workflow/sample.html",
+    "screenshot": "/previews/workflow/screenshot.png"
+  },
+  "color": "#4075a1",
+  "dark": "#103c48",
+  "tint": "#d9f3f4"
+}

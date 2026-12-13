@@ -1,0 +1,35 @@
+PASS public catalog 12
+PASS public mobile products begin at 388px
+PASS public mobile no overflow
+PASS public search
+PASS public sort
+PASS public favorite
+PASS public favorites storage write
+PASS public favorites filter
+PASS public real screenshot
+PASS public contents
+PASS public cart add
+PASS public cart list
+PASS public cart remove
+PASS public dark theme
+PASS public theme storage write
+PASS public zero JS errors: []
+PASS private catalog 12
+PASS private mobile products begin at 388px
+PASS private mobile no overflow
+PASS private search
+PASS private sort
+PASS private favorite
+PASS private favorites storage write
+PASS private favorites filter
+PASS private real screenshot
+PASS private contents
+PASS private cart add
+PASS private cart list
+PASS private cart remove
+PASS private dark theme
+PASS private theme storage write
+PASS private zero JS errors: []
+PASS 48 catalog preview files exist
+PASS no private product archives or server files in public directory
+PASS public preview has no API calls

@@ -1,0 +1,3 @@
+:root{--brand:#B8B5E9;--action:#52539A;--ink:#252A54;--surface:#F6F6FF;}
+body{background:var(--surface);color:var(--ink)}
+button{background:var(--action);color:white}

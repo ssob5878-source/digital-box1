@@ -1,0 +1,47 @@
+{
+  "id": "focus",
+  "slug": "focus",
+  "name": "لوحة الإنتاجية",
+  "name_en": "Focus Dashboard",
+  "category": "الإنتاجية",
+  "tags": [
+    "الإنتاجية",
+    "عربي",
+    "رقمي"
+  ],
+  "audience": "الإنتاجية",
+  "description": "لوحة مهام وعادات محلية مع مواعيد وتصنيف واستيراد وتصدير JSON.",
+  "long_description": "تتبع الإنجاز والتأخر والعادات حسب التاريخ، دون مزامنة سحابية أو إرسال بيانات.",
+  "price_cents": 499,
+  "currency": "USD",
+  "license": "Single purchaser commercial use",
+  "version": "1.1.0",
+  "status": "staging_review",
+  "requirements": "متصفح حديث ومحرر نصوص؛ محرر SVG عند وجود تصاميم متجهة.",
+  "contents": [
+    "exports/focus.html",
+    "exports/habits.csv"
+  ],
+  "features": [
+    "لوحة مهام وعادات محلية مع مواعيد وتصنيف واستيراد وتصدير JSON.",
+    "ترخيص ودليل استخدام",
+    "معاينات من المحتوى"
+  ],
+  "faq": "docs/FAQ.md",
+  "changelog": "docs/CHANGELOG.md",
+  "usage_policy": "LICENSE.txt",
+  "seo": {
+    "title": "لوحة الإنتاجية | DIGITAL BOX",
+    "description": "لوحة مهام وعادات محلية مع مواعيد وتصنيف واستيراد وتصدير JSON.",
+    "og_image": "/previews/focus/cover.svg"
+  },
+  "previews": {
+    "cover": "/previews/focus/cover.svg",
+    "thumbnail": "/previews/focus/thumbnail.svg",
+    "sample": "/previews/focus/sample.html",
+    "screenshot": "/previews/focus/screenshot.png"
+  },
+  "color": "#3c82b4",
+  "dark": "#103c48",
+  "tint": "#d9f3f4"
+}
