@@ -1,0 +1,47 @@
+name: DIGITAL BOX isolated regression
+on:
+  push:
+    branches: [main]
+    paths: ['DIGITAL-BOX-AQUA-RC6/**', '.github/workflows/digital-box-regression.yml']
+  pull_request:
+    paths: ['DIGITAL-BOX-AQUA-RC6/**', '.github/workflows/digital-box-regression.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  local-commerce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: DIGITAL-BOX-AQUA-RC6
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: python3 tests/test_flow.py
+      - run: python3 tests/test_rc6.py
+  postgres-foundation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: ci
+          POSTGRES_PASSWORD: ci-only-disposable
+          POSTGRES_DB: digital_box_ci
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U ci -d digital_box_ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      PGHOST: localhost
+      PGPORT: 5432
+      PGUSER: ci
+      PGPASSWORD: ci-only-disposable
+      PGDATABASE: digital_box_ci
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: psql -v ON_ERROR_STOP=1 -f DIGITAL-BOX-AQUA-RC6/database/postgres-foundation.sql
+      - run: psql -v ON_ERROR_STOP=1 -f DIGITAL-BOX-AQUA-RC6/tests/test_postgres_foundation.sql
