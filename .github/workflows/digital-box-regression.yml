@@ -45,3 +45,8 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - run: psql -v ON_ERROR_STOP=1 -f DIGITAL-BOX-AQUA-RC6/database/postgres-foundation.sql
       - run: psql -v ON_ERROR_STOP=1 -f DIGITAL-BOX-AQUA-RC6/tests/test_postgres_foundation.sql
+      - run: python3 -m pip install -r DIGITAL-BOX-AQUA-RC6/requirements-postgres.txt
+      - run: python3 DIGITAL-BOX-AQUA-RC6/tests/test_postgres_catalog.py
+        env:
+          DIGITAL_BOX_DATABASE_URL: postgresql://ci:ci-only-disposable@localhost:5432/digital_box_ci
+          DIGITAL_BOX_DATABASE_NAME: digital_box_ci
