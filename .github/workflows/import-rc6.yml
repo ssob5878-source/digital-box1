@@ -1,0 +1,50 @@
+name: Import verified RC6
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import-rc6.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: digital-box-rc6-import
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Verify and extract private source
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo '27d7afda311e7f84fa8469f4f6fab6b12ba61bc53fab98c02d2bd217a8f87819  DIGITAL-BOX-AQUA-CLOUD-RC6-PRIVATE.zip' | sha256sum -c -
+          python - <<'PY'
+          import zipfile, pathlib, stat
+          root = 'DIGITAL-BOX-AQUA-RC6'
+          with zipfile.ZipFile('DIGITAL-BOX-AQUA-CLOUD-RC6-PRIVATE.zip') as z:
+              entries = z.infolist()
+              assert len(entries) == 383 and z.testzip() is None
+              assert sum(x.filename.endswith('/product.zip') for x in entries) == 12
+              for x in entries:
+                  p = pathlib.PurePosixPath(x.filename)
+                  assert p.parts[0] == root and not p.is_absolute() and '..' not in p.parts
+                  assert not stat.S_ISLNK(x.external_attr >> 16)
+                  assert not any(a in ('.git', '.env', 'data', 'backups') for a in p.parts)
+                  assert not p.name.endswith(('.sqlite', '.sqlite3', '.pem', '.key'))
+              assert not pathlib.Path(root).exists(), 'Source already imported; refusing overwrite'
+              z.extractall()
+          PY
+          cd DIGITAL-BOX-AQUA-RC6
+          python tests/test_flow.py
+          python tests/test_rc6.py
+      - name: Commit imported source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "digital-box-import[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add DIGITAL-BOX-AQUA-RC6
+          git commit -m "Import verified RC6 source and 12 private product archives"
+          git push origin HEAD:main
