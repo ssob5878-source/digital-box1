@@ -34,6 +34,8 @@ class Flow(unittest.TestCase):
   self.req(a,'/api/register',{'email':'a@example.test','password':'Example-pass-123'});self.req(b,'/api/register',{'email':'b@example.test','password':'Example-pass-123'});self.req(a,'/api/checkout',{'items':['ai']},status=403,origin='https://other.invalid');self.req(a,'/api/checkout',{'items':['nope']},status=400);self.req(a,'/api/checkout',{'items':['ai','ai']},status=400);self.req(a,'/api/checkout',{'items':['ai'],'coupon':'wrong'},status=400)
   for email in ('a@example.test','missing@example.test'):
    self.assertEqual(self.req(anon,'/api/login',{'email':email,'password':'Wrong-pass-123'},status=401),{'error':'Invalid credentials'})
+  self.req(anon,'/api/register',{'email':'numeric@example.test','password':123456789012},status=400)
+  self.req(anon,'/api/login',{'email':['a@example.test'],'password':'Example-pass-123'},status=400)
   # 12 products in one purchase. Client-submitted total ignored.
   subtotal=sum(p['price_cents'] for p in cat);o=self.req(a,'/api/checkout',{'items':[p['slug'] for p in cat],'coupon':'AQUATEST10','total':1},status=201);oid=o['id'];self.assertEqual(o['total'],subtotal-subtotal//10)
   self.req(a,'/api/grant',{'id':oid,'slug':'ai'},status=403);self.req(a,'/api/admin/confirm',{'id':oid,'test_verified':True},status=401);self.req(anon,'/api/admin/confirm',{'id':oid},admin=True,status=400);self.req(anon,'/api/admin/confirm',{'id':oid,'test_verified':True},admin=True);self.req(anon,'/api/admin/confirm',{'id':oid,'test_verified':True},admin=True,status=409)
