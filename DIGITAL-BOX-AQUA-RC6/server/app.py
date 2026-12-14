@@ -63,7 +63,7 @@ class H(BaseHTTPRequestHandler):
   if not hmac.compare_digest(self.headers.get('Authorization',''), 'Bearer '+ADMIN):self.fail(401,'Admin authentication required')
  def cookie(self,t,age):return f'db_session={t}; Path=/; HttpOnly; SameSite=Strict; Max-Age={age}'+('; Secure' if COOKIE_SECURE else '')
  def body(self):
-  if self.headers.get('Origin')!=ORIGIN:self.fail(403,'Origin rejected')
+  if self.headers.get_all('Origin')!=[ORIGIN]:self.fail(403,'Origin rejected')
   if self.headers.get('Content-Type','').split(';')[0]!='application/json':self.fail(415,'JSON required')
   if self.headers.get('Transfer-Encoding') is not None:self.fail(400,'Transfer encoding unsupported')
   lengths=self.headers.get_all('Content-Length') or []
@@ -178,7 +178,7 @@ class H(BaseHTTPRequestHandler):
    self.fail(404,'Unknown endpoint')
  def dispatch(self,method):
   try:
-   if self.headers.get('Host')!=urlsplit(ORIGIN).netloc:self.fail(403,'Host rejected')
+   if self.headers.get_all('Host')!=[urlsplit(ORIGIN).netloc]:self.fail(403,'Host rejected')
    self.rate('general',240);p=unquote(urlsplit(self.path).path)
    if method=='GET':self.get(p)
    else:self.post(p,self.body())
