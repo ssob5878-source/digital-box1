@@ -1,3 +1,4 @@
+import http.client
 import unittest, tempfile, os, subprocess, sys, time, socket, json, urllib.request, urllib.error, http.cookiejar, hashlib, zipfile, io, sqlite3
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
@@ -36,6 +37,18 @@ class Flow(unittest.TestCase):
    self.assertEqual(self.req(anon,'/api/login',{'email':email,'password':'Wrong-pass-123'},status=401),{'error':'Invalid credentials'})
   self.req(anon,'/api/register',{'email':'numeric@example.test','password':123456789012},status=400)
   self.req(anon,'/api/login',{'email':['a@example.test'],'password':'Example-pass-123'},status=400)
+  # Ambiguous security-sensitive headers must fail closed.
+  for method,path,headers in (
+   ('GET','/api/config',[('Host',f'127.0.0.1:{self.port}'),('Host','other.invalid')]),
+   ('POST','/api/logout',[('Host',f'127.0.0.1:{self.port}'),('Origin',self.url),('Origin','https://other.invalid'),('Content-Type','application/json'),('Content-Length','2')]),
+  ):
+   conn=http.client.HTTPConnection('127.0.0.1',self.port,timeout=5)
+   try:
+    conn.putrequest(method,path,skip_host=True)
+    for name,value in headers:conn.putheader(name,value)
+    conn.endheaders(b'{}' if method=='POST' else None)
+    response=conn.getresponse();self.assertEqual(response.status,403);response.read()
+   finally:conn.close()
   # 12 products in one purchase. Client-submitted total ignored.
   subtotal=sum(p['price_cents'] for p in cat);o=self.req(a,'/api/checkout',{'items':[p['slug'] for p in cat],'coupon':'AQUATEST10','total':1},status=201);oid=o['id'];self.assertEqual(o['total'],subtotal-subtotal//10)
   self.req(a,'/api/grant',{'id':oid,'slug':'ai'},status=403);self.req(a,'/api/admin/confirm',{'id':oid,'test_verified':True},status=401);self.req(anon,'/api/admin/confirm',{'id':oid},admin=True,status=400);self.req(anon,'/api/admin/confirm',{'id':oid,'test_verified':True},admin=True);self.req(anon,'/api/admin/confirm',{'id':oid,'test_verified':True},admin=True,status=409)
