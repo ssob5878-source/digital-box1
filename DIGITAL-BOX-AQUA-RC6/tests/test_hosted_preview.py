@@ -1,0 +1,20 @@
+import io, json, os, sys, unittest
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"server"))
+from hosted_preview import application
+class Preview(unittest.TestCase):
+    def call(self,path,method="GET"):
+        result={}
+        def start(status,headers): result["status"]=status;result["headers"]=dict(headers)
+        body=b"".join(application({"PATH_INFO":path,"REQUEST_METHOD":method},start))
+        return result,body
+    def test_public_catalog_and_closed_commerce(self):
+        r,b=self.call("/");self.assertEqual(r["status"],"200 OK");self.assertIn("معاينة مستضافة فقط".encode(),b)
+        r,b=self.call("/api/catalog");self.assertEqual(len(json.loads(b)),12)
+        r,b=self.call("/healthz");self.assertFalse(json.loads(b)["sales_enabled"])
+        for p in ("/api/register","/api/checkout","/api/grant","/api/admin/confirm"):
+            self.assertTrue(self.call(p,"POST")[0]["status"].startswith("503"))
+        for p in ("/digital-products/ai/product.zip","/../digital-products/ai/product.zip","/.env","/server/app.py","/database/schema.sql"):
+            self.assertTrue(self.call(p)[0]["status"].startswith("404"))
+        self.assertTrue(self.call("/api/download/test")[0]["status"].startswith("503"))
+if __name__=="__main__": unittest.main(verbosity=2)
