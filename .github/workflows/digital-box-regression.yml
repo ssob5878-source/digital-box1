@@ -50,3 +50,27 @@ jobs:
         env:
           DIGITAL_BOX_DATABASE_URL: postgresql://ci:ci-only-disposable@localhost:5432/digital_box_ci
           DIGITAL_BOX_DATABASE_NAME: digital_box_ci
+      - run: psql -v ON_ERROR_STOP=1 -f DIGITAL-BOX-AQUA-RC6/database/postgres-private-storage.sql
+      - run: python3 DIGITAL-BOX-AQUA-RC6/tests/test_postgres_storage.py
+        env:
+          DIGITAL_BOX_DATABASE_URL: postgresql://ci:ci-only-disposable@localhost:5432/digital_box_ci
+          DIGITAL_BOX_DATABASE_NAME: digital_box_ci
+  private-package:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: [local-commerce, postgres-foundation]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Archive exact tested source (exclude historical duplicate archive)
+        run: |
+          set -eu
+          mkdir -p "$RUNNER_TEMP/digital-box-package"
+          git archive --format=zip --prefix=DIGITAL-BOX/ --output="$RUNNER_TEMP/digital-box-package/ديجيتال-بوكس-المشروع-الكامل.zip" HEAD DIGITAL-BOX-AQUA-RC6 .github README.md maintenance
+          python -c 'import sys,zipfile; z=zipfile.ZipFile(sys.argv[1]); assert z.testzip() is None; assert len([p for p in z.namelist() if p.endswith("/product.zip")]) == 12' "$RUNNER_TEMP/digital-box-package/ديجيتال-بوكس-المشروع-الكامل.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ديجيتال-بوكس-المشروع-الكامل
+          path: ${{ runner.temp }}/digital-box-package/ديجيتال-بوكس-المشروع-الكامل.zip
+          if-no-files-found: error
+          retention-days: 1
