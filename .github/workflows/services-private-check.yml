@@ -7,6 +7,18 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - run: python3 services-workspace/test_preview.py
+      - run: |
+          python3 -m pip install playwright==1.51.0
+          python3 -m playwright install --with-deps chromium
+      - run: python3 services-workspace/test_browser_preview.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: services-private-browser-evidence
+          path: services-review-output/
+          retention-days: 3
+          if-no-files-found: warn
