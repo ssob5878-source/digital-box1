@@ -1,0 +1,29 @@
+name: Focus 1.2.0 private review and live catalog check
+on:
+  push:
+    branches: ['review/focus-1.2.0']
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Check actual public deployment without redeploy
+        run: python3 review/focus-1.2.0-tests/check_live.py
+      - name: Install browser testing
+        if: always()
+        run: |
+          python3 -m pip install playwright==1.51.0
+          python3 -m playwright install --with-deps chromium
+      - name: Test candidate and package privately
+        if: always()
+        run: python3 review/focus-1.2.0-tests/test_and_package.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: focus-1.2.0-review-only
+          path: review-output/
+          retention-days: 3
+          if-no-files-found: warn

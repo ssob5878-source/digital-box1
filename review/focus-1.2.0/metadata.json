@@ -1,0 +1,47 @@
+{
+  "id": "focus",
+  "slug": "focus",
+  "name": "لوحة الإنتاجية",
+  "name_en": "Focus Dashboard",
+  "category": "الإنتاجية",
+  "tags": [
+    "الإنتاجية",
+    "عربي",
+    "رقمي"
+  ],
+  "audience": "الإنتاجية",
+  "description": "لوحة عربية محلية لإضافة المهام وتعديلها وتتبع العادات مع نسخ JSON احتياطية.",
+  "long_description": "مهام بأولوية وموعد استحقاق، تصفية الإنجاز والتأخر، وعادات حسب التاريخ مع مؤشر آخر سبعة أيام. تعمل دون مزامنة سحابية أو إرسال بيانات.",
+  "price_cents": 499,
+  "currency": "USD",
+  "license": "Single purchaser commercial use",
+  "version": "1.2.0",
+  "status": "pending_independent_audit",
+  "requirements": "متصفح حديث يدعم JavaScript؛ محرر CSV اختياري. قد يقيّد المتصفح التخزين للملفات المحلية.",
+  "contents": [
+    "exports/focus.html",
+    "exports/habits.csv"
+  ],
+  "features": [
+    "إضافة وتعديل وإكمال وحذف المهام",
+    "تتبع العادات بحسب التاريخ وآخر 7 أيام",
+    "استيراد وتصدير JSON محليًا",
+    "قالب CSV أسبوعي مستقل"
+  ],
+  "faq": "docs/FAQ.md",
+  "changelog": "docs/CHANGELOG.md",
+  "usage_policy": "LICENSE.txt",
+  "seo": {
+    "title": "لوحة الإنتاجية | DIGITAL BOX",
+    "description": "لوحة عربية محلية لإضافة المهام وتعديلها وتتبع العادات مع نسخ JSON احتياطية.",
+    "og_image": "/previews/focus/cover.svg"
+  },
+  "previews": {
+    "cover": "/previews/focus/cover.svg",
+    "thumbnail": "/previews/focus/thumbnail.svg",
+    "sample": "/previews/focus/sample.html"
+  },
+  "color": "#3c82b4",
+  "dark": "#103c48",
+  "tint": "#d9f3f4"
+}
