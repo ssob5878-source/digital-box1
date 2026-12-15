@@ -21,6 +21,8 @@ class Preview(unittest.TestCase):
         for slug in ("ai","biz","brand","content","engineering","finance","focus","launch","store","study","web","workflow"):
             self.assertTrue(self.call("/previews/"+slug+"/sample.html")[0]["status"].startswith("404"))
         self.assertTrue(self.call("/10-arabic-ai-prompts.pdf")[0]["status"].startswith("404"))
+        for p in ("//catalog.js","//catalog.json","//previews/ai/sample.html","/previews//ai/sample.html","/catalog.json/","//10-arabic-ai-prompts.pdf"):
+            self.assertTrue(self.call(p)[0]["status"].startswith("404"))
         for p in ("/api/register","/api/checkout","/api/grant","/api/admin/confirm"):
             self.assertTrue(self.call(p,"POST")[0]["status"].startswith("503"))
         for p in ("/digital-products/ai/product.zip","/../digital-products/ai/product.zip","/.env","/server/app.py","/database/schema.sql"):

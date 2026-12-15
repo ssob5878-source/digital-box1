@@ -29,6 +29,9 @@ def application(env,start):
     p=env.get("PATH_INFO","/")
     if env.get("REQUEST_METHOD") not in ("GET","HEAD"):
         return response(start,"503 Service Unavailable",{"error":"Hosted preview only. Orders and payments disabled."})
+    # Reject aliases before applying the public release allowlist.
+    if not p.startswith("/") or "//" in p or (p!="/" and p.endswith("/")):
+        return response(start,"404 Not Found",{"error":"Not found"})
     if p=="/healthz":
         db="not_configured"
         if os.getenv("DIGITAL_BOX_DATABASE_URL"):
