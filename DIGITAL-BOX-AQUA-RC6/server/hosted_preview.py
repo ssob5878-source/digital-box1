@@ -4,7 +4,21 @@ from pathlib import Path
 from urllib.parse import unquote
 ROOT=Path(__file__).resolve().parents[1]
 PUBLIC=(ROOT/"public").resolve()
-CAT=json.loads((PUBLIC/"catalog.json").read_text(encoding="utf-8"))
+# Explicit release allowlist; draft products stay private.
+APPROVED_SLUGS=frozenset()
+CAT=[p for p in json.loads((PUBLIC/"catalog.json").read_text(encoding="utf-8"))
+     if p["slug"] in APPROVED_SLUGS]
+CAT_SLUGS=frozenset(p["slug"] for p in CAT)
+def hosted_html(html):
+    html=html.replace("[products[1],products[0],products[2]].map(pack)", "products.slice(0,3).map(pack)")
+    html=html.replace("12 منتجًا رقميًا", "${products.length} منتجًا رقميًا")
+    if not CAT:
+        html=html.replace("لا توجد نتائج مطابقة. جرّب تغيير البحث أو التصنيف.", "لا توجد منتجات معتمدة حاليًا. ستضاف المنتجات بعد مراجعتها.")
+        html=html.replace("${products.map(card).join('')}", '<div class="empty">لا توجد منتجات معتمدة حاليًا. ستضاف المنتجات بعد مراجعتها.</div>')
+        html=html.replace("▤ معاينات فعلية", "▤ المنتجات قيد المراجعة").replace("✓ تراخيص واضحة", "✓ الاعتماد قبل العرض")
+        html=re.sub(r'<div class="banner (?:home-free|shop-free)">.*?</div>`', '`', html)
+        html=re.sub(r"function free\(\)\{[^\n]*", """function free(){main.innerHTML='<div class="empty">لا توجد ملفات معتمدة للعرض حاليًا.</div>'}""", html)
+    return html
 RELEASE=os.getenv("RENDER_GIT_COMMIT","local-preview")
 def response(start,status,data,mime="application/json; charset=utf-8"):
     if isinstance(data,dict) or isinstance(data,list): data=json.dumps(data,ensure_ascii=False).encode()
@@ -27,6 +41,12 @@ def application(env,start):
         return response(start,"200 OK",{"status":"ok","release":RELEASE,"mode":"read-only-preview","database":db,"sales_enabled":False,"orders_enabled":False,"products":len(CAT)})
     if p=="/api/config": return response(start,"200 OK",{"test_mode":False,"sales_enabled":False,"orders_enabled":False,"currency":"USD"})
     if p=="/api/catalog": return response(start,"200 OK",CAT)
+    if p=="/catalog.json": return response(start,"200 OK",CAT)
+    if p=="/catalog.js": return response(start,"200 OK","const catalog = "+json.dumps(CAT,ensure_ascii=False)+";","application/javascript; charset=utf-8")
+    if p.startswith("/previews/") and p.split("/")[2] not in CAT_SLUGS:
+        return response(start,"404 Not Found",{"error":"Not found"})
+    if not CAT and p=="/10-arabic-ai-prompts.pdf":
+        return response(start,"404 Not Found",{"error":"Not found"})
     if p.startswith("/api/"): return response(start,"503 Service Unavailable",{"error":"Preview only. Private commerce not enabled."})
     # Only the explicitly public asset directory can ever be served.
     if "\\" in p or "\x00" in p or any(x in (".","..") or x.startswith(".") for x in p.split("/") if x):
@@ -36,7 +56,7 @@ def application(env,start):
     if not f.is_relative_to(PUBLIC) or not f.is_file() or f.suffix.lower() not in {".html",".js",".json",".webp",".png",".jpg",".jpeg",".svg",".pdf",".css",".txt",".csv",".xlsx",".docx",".zip"}:
         return response(start,"404 Not Found",{"error":"Not found"})
     if f.name=="index.html":
-        html=f.read_text(encoding="utf-8")
+        html=hosted_html(f.read_text(encoding="utf-8"))
         banner='<div dir="rtl" style="background:#164e63;color:white;padding:12px;text-align:center;font-family:sans-serif">معاينة مستضافة فقط — الحسابات والطلبات والدفع والتنزيلات المدفوعة غير مفعلة. لا تدخل بيانات شخصية.</div>'
         html=re.sub(r"(<body[^>]*>)",lambda m:m[0]+banner,html,count=1,flags=re.I)
         return response(start,"200 OK",html,"text/html; charset=utf-8")

@@ -10,8 +10,17 @@ class Preview(unittest.TestCase):
         return result,body
     def test_public_catalog_and_closed_commerce(self):
         r,b=self.call("/");self.assertEqual(r["status"],"200 OK");self.assertIn("معاينة مستضافة فقط".encode(),b)
-        r,b=self.call("/api/catalog");self.assertEqual(len(json.loads(b)),12)
-        r,b=self.call("/healthz");self.assertFalse(json.loads(b)["sales_enabled"])
+        r,b=self.call("/api/catalog");self.assertEqual(json.loads(b),[])
+        r,b=self.call("/healthz");self.assertFalse(json.loads(b)["sales_enabled"]);self.assertEqual(json.loads(b)["products"],0)
+        self.assertEqual(json.loads(self.call("/catalog.json")[1]),[])
+        self.assertEqual(self.call("/catalog.js")[1],b"const catalog = [];")
+        html=self.call("/")[1].decode()
+        self.assertNotIn("12 منتجًا رقميًا",html)
+        self.assertNotIn("[products[1],products[0],products[2]]",html)
+        self.assertIn("لا توجد منتجات معتمدة حاليًا",html)
+        for slug in ("ai","biz","brand","content","engineering","finance","focus","launch","store","study","web","workflow"):
+            self.assertTrue(self.call("/previews/"+slug+"/sample.html")[0]["status"].startswith("404"))
+        self.assertTrue(self.call("/10-arabic-ai-prompts.pdf")[0]["status"].startswith("404"))
         for p in ("/api/register","/api/checkout","/api/grant","/api/admin/confirm"):
             self.assertTrue(self.call(p,"POST")[0]["status"].startswith("503"))
         for p in ("/digital-products/ai/product.zip","/../digital-products/ai/product.zip","/.env","/server/app.py","/database/schema.sql"):
