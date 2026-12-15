@@ -41,8 +41,9 @@ def application(env,start):
                     n=c.execute("SELECT count(*) FROM digital_box.private_packages").fetchone()[0]
                 db="connected" if n==12 else "incomplete"
             except Exception: db="unavailable"
-        return response(start,"200 OK",{"status":"ok","release":RELEASE,"mode":"read-only-preview","database":db,"sales_enabled":False,"orders_enabled":False,"products":len(CAT)})
+        return response(start,"200 OK",{"status":"ok","release":RELEASE,"mode":"read-only-preview","database":db,"sales_enabled":False,"orders_enabled":False,"products":len(CAT),"services":0})
     if p=="/api/config": return response(start,"200 OK",{"test_mode":False,"sales_enabled":False,"orders_enabled":False,"currency":"USD"})
+    if p=="/api/services": return response(start,"200 OK",[])
     if p=="/api/catalog": return response(start,"200 OK",CAT)
     if p=="/catalog.json": return response(start,"200 OK",CAT)
     if p=="/catalog.js": return response(start,"200 OK","const catalog = "+json.dumps(CAT,ensure_ascii=False)+";","application/javascript; charset=utf-8")
@@ -51,6 +52,12 @@ def application(env,start):
     if not CAT and p=="/10-arabic-ai-prompts.pdf":
         return response(start,"404 Not Found",{"error":"Not found"})
     if p.startswith("/api/"): return response(start,"503 Service Unavailable",{"error":"Preview only. Private commerce not enabled."})
+    # Hosted services landing is separate from the original RC6 local UI.
+    if p in ("/","/index.html"):
+        html=(ROOT/"server"/"services_landing.html").read_text(encoding="utf-8")
+        banner='<div dir="rtl" style="background:#164e63;color:white;padding:12px;text-align:center;font-family:sans-serif">معاينة مستضافة فقط — الطلبات والدفع والحسابات غير مفعلة. لا تدخل بيانات شخصية.</div>'
+        html=re.sub(r"(<body[^>]*>)",lambda m:m[0]+banner,html,count=1,flags=re.I)
+        return response(start,"200 OK",html,"text/html; charset=utf-8")
     # Only the explicitly public asset directory can ever be served.
     if "\\" in p or "\x00" in p or any(x in (".","..") or x.startswith(".") for x in p.split("/") if x):
         return response(start,"404 Not Found",{"error":"Not found"})
