@@ -16,5 +16,5 @@ class Audit(HTMLParser):
 p=Audit(); p.feed(html); assert set(p.anchors)<=p.ids
 assert '0 خدمات متاحة' in html and 'لا توجد خدمات معتمدة للطلب حاليًا' in html
 assert 'dbx-services-theme' in html and 'لا طلبات أو دفع حقيقي' in html
-assert len(list((root/'roles').glob('*.md')))==4
+assert len(list((root/'roles').glob('*.md')))==5
 print('Services private preview static checks passed; not a browser or independent audit.')
