@@ -43,3 +43,16 @@
 ## 2026-12-16 — DB-SVC-002-B
 - قرار المالك: العينة العربية الأصلية للعرض فقط، main commit 10a3b0871a4e72853868b7cabfd48a561350d139؛ محاولة فتح رابط العرض لم تنجح عبر أداة الويب، لا إثبات للنشر الحي في هذه الجولة. لا إعادة تدقيق من الصفر.
 - تنفيذ عينة مكتبية أصلية مصطنعة من خمسة صفوف، CSV فعلي وفحص المجاميع وإعادة القراءة (22 وحدة، 63.50). ملفات services/DB-SVC-002-B/. لم تختبر في Excel ولم تعتمد؛ يلزم اختبار 50 صفًا وقياس تنفيذ وتدقيق مستقل. السعر والمدة مقترحان فقط. الطلبات والدفع مغلقان. لا تعديل للإنتاج.
+
+# DB-SVC-002-B — Excel closure attempt, 2026-12-16
+Parent: 84280a34e8e27137e06e89f2c0a1a376eb202de2.
+- Original 50-row Library workbook retrieved without modification, SHA256 dbdfc9de69dcda3d06ba9684bedfe46bc17a80262bdede6602b13be028adfd13; identical to XLSX inside original Library ZIP.
+- New separate review copy delivered in chat: DigitalBox-50-rows-Excel-review.xlsx, SHA256 3413d718beaa5038d70af023b949de8ae49c1df6cf2308ee6381d2eb02eb390e. Added a table object DigitalBoxSample over B7:F57; total row 58 excluded. Original has no AutoFilter or table. Exported candidate contains table but no explicit AutoFilter XML; actual filter behavior remains unverified. Do not treat this as fixing the filter in Microsoft Excel.
+- Actual local checks on original and candidate: ZIP CRC OK; 50 records identical, 50 unique IDs, 52 formulas identical, all 50 row amounts match independent Decimal calculation, 348 units, 4828.04; original validation ranges D8:D57 whole 0–10000 and E8:E57 decimal 0–100000 with stop errors preserved, frozen header preserved. Candidate visually rendered via artifact engine; not Microsoft Excel.
+- BLOCKED: Linux execution environment, no Microsoft Excel application/connector available in this session. No real Excel open, sort, filter or save/reopen test. No physical phone test performed. Owner needs to execute Excel acceptance test on a separate copy or provide actual evidence from Excel. Select B7:F57 (exclude row 58); use Data > Filter if not displayed; sort by quantity with whole range, verify rows stay paired, filter quantity=0 (7 rows), clear filters, restore ID ascending, confirm D58=348 and F58=4828.04, save as another XLSX and reopen, recheck totals/formulas and invalid negative input rejection. Totals are SUM of all rows, not filtered subtotals. Service not accepted, price and duration still proposals.
+- Render live deployment observed: bed738d921750f061ebc8244b1f404c6da665618 / dep-dch3uneq1p3s7382and0. Recorded as rollback reference; no deploy initiated. No production, database, payments or customer data changes.
+
+# Launch target (owner schedule, CET)
+16 Dec 20:30–22:30: spreadsheet gate (2h).
+16 Dec 22:30–17 Dec 04:30: isolated integration (6h); 17 Dec 12:30–14:30: physical mobile E2E and review (2h).
+17 Dec 14:30–19:30: payment sandbox and staging/rollback preparation (5h); 19:30–20:30: contingency (1h, 20% of payment/release work). Total 16h, 15h direct +1h contingency. Target 17 Dec 20:30 CET / 22:30 Yemen conditional; not approval. No real payments, orders or deploy without explicit approval and all gates. No increase from owner stage-count 40% until full spreadsheet gate closed.
