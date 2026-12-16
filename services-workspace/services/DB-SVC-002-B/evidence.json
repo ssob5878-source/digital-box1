@@ -1,0 +1,11 @@
+{
+  "checks": [
+    "five source rows preserved",
+    "quantity sum 22",
+    "total 63.50",
+    "CSV roundtrip"
+  ],
+  "elapsed_ms": 1,
+  "scope": "synthetic five-row CSV transformation only; not human service timing or spreadsheet application compatibility",
+  "total_cents": 6350
+}
