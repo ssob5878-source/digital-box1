@@ -1,0 +1,6 @@
+R01 PASS real session expires while server stays up; 200 then 401
+R02 PASS online SQLite backup and logical state match SHA256 6a023bb4b56ad37e39c91df886ef729b21d3b6ae53ea432a1b4aee150d7a17de
+R03 PASS separate restored database opens without original; owner state retained
+R04 PASS concurrent restored download one winner; CSV SHA256 c6fd673a62e4c6634209f6f7b5ae6cf535d9fa25b603d19ac2c9e9e0d0874fb8
+R05 PASS consumed restored ticket survives restart; original backup source unchanged
+PASS 5 new groups; no previous suite invoked
