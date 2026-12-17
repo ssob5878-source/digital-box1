@@ -34,6 +34,12 @@ function lab(snapshot={}, randomToken, hashToken) {
      permit(role==="client","forbidden");permit(o.status==="released","bad state");
      permit(!o.ticketIssued,"already issued");
      o.ticketIssued=true;let token=randomToken();caps.set(hashToken(token),{id:o.id,owner:actor});return {token};
+   } else if(action==="recoverTicket"){
+     permit(role==="client","forbidden");permit(o.status==="released","bad state");
+     const pending=[...caps].filter(([,c])=>c.id===o.id&&c.owner===actor);
+     permit(o.ticketIssued&&pending.length===1,"no pending ticket");
+     const token=randomToken();const key=hashToken(token);permit(!caps.has(key),"token collision");
+     caps.delete(pending[0][0]);caps.set(key,{id:o.id,owner:actor});return {token};
    } else throw Error("unknown action");
    return {id:o.id,status:o.status};
  }

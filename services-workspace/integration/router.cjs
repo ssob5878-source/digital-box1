@@ -1,6 +1,6 @@
 'use strict';
 // Local-only request router. The original order model is intentionally unchanged.
-function createRouter({model,landing,sample,zip,html,client}){
+function createRouter({model,landing,sample,zip,html,client,allowRecovery=false}){
  const {handle}=model.lab();
  const reply=(status,body,type='application/json; charset=utf-8',extra={})=>({status,headers:{'Content-Type':type,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff',...extra},body:type.startsWith('application/json')?JSON.stringify(body):body});
  const fail=(status,error)=>reply(status,{error});
@@ -21,6 +21,7 @@ function createRouter({model,landing,sample,zip,html,client}){
   let p;try{p=JSON.parse(body)}catch{return fail(400,'invalid json')}
   if(!p||typeof p!=='object'||Object.keys(p).sort().join()!=='action,payload'||typeof p.action!=='string'||!p.payload||typeof p.payload!=='object'||Array.isArray(p.payload))return fail(400,'invalid envelope');
   const fields={capabilities:'',submit:'fixture,service,units',status:'id',approve:'id',complete:'id',release:'id',ticket:'id',download:'token'};
+  if(allowRecovery)fields.recoverTicket='id';
   if(!Object.hasOwn(fields,p.action))return fail(403,'action disabled');
   if(Object.keys(p.payload).sort().join()!==fields[p.action])return fail(400,'invalid fields');
   try{

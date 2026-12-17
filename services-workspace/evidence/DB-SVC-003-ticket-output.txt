@@ -1,0 +1,8 @@
+T01 PASS recovery denied before release or before initial ticket
+T02 PASS non-owner, staff and unauthenticated recovery denied without rotation
+T03 PASS owner rotation invalidates old ticket; one hashed pending capability
+T04 PASS owner recovery after restart, earlier ticket and cross-account download denied
+T05 PASS successful download consumes capability; cannot recover consumed ticket
+T06 PASS consumed state persists, UI exposes recovery action, no raw tickets in DB or logs
+T07 PASS legacy router does not expose recovery without explicit isolated opt-in
+PASS 7 new ticket recovery groups; no prior suite invoked
