@@ -7,7 +7,9 @@ async function call(path,body){
  try{
   const previous=session;
   if(path==='login'){session='';$('password').value='';}
-  const r=await fetch('/secure/'+path,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+previous},body:JSON.stringify(body)});
+  const submission=path==='action'&&body.action==='submit';
+  if(submission&&!$('requestKey').value)$('requestKey').value=crypto.randomUUID();
+  const r=await fetch('/secure/'+path,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+previous,...(submission?{'Idempotency-Key':$('requestKey').value}:{})},body:JSON.stringify(body)});
   if(r.ok&&path==='action'&&body.action==='download'){
    const url=URL.createObjectURL(await r.blob()),a=document.createElement('a');a.href=url;a.download=r.headers.get('X-Lab-Filename');a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('ticket').value='';$('result').textContent='Downloaded';return;
   }
@@ -15,6 +17,7 @@ async function call(path,body){
   if(path==='login'){session=r.ok?data.token:'';$('result').textContent=r.ok?'Signed in':'Denied';return;}
   if(path==='logout'||r.status===401)session='';
   if(r.ok&&data.id)$('order').value=data.id;
+  if(r.ok&&submission)$('requestKey').value='';
   if(r.ok&&data.token){$('ticket').value=data.token;$('result').textContent='Ticket issued';return;}
   $('result').textContent=JSON.stringify(data);
  }catch{$('result').textContent='Request failed';}finally{busy=false;for(const b of buttons)b.disabled=false;}

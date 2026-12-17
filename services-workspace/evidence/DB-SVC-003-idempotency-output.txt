@@ -1,0 +1,9 @@
+D01 PASS missing/malformed key, staff and anonymous requests rejected without writes
+D02 PASS concurrent identical submissions produce one stored order and one receipt
+D03 PASS changed payload conflicts; reordered equivalent fields replay same receipt
+D04 PASS same request key scoped independently to authenticated owner
+D05 PASS receipt and idempotency survive SQLite process restart
+D06 PASS invalid submission leaves no reserved key; corrected request can commit
+D07 PASS served JS retains request key after lost response and reuses receipt; DOM harness, not browser
+D08 PASS new intentional submission after success uses fresh key
+PASS 8 new groups; no previous suite invoked
