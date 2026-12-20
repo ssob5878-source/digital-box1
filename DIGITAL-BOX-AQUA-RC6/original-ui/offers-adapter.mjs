@@ -9,13 +9,13 @@ export const prices = {
 export const copyright = '© 2026 Saeed pro. جميع الحقوق محفوظة. يُمنع النسخ أو إعادة البيع أو التوزيع دون إذن خطي.';
 
 export function entries(catalog) {
-  const images = {
-    "launch":"ORIGINAL_PRODUCTS[2].imageUrl",
-    "personal-finance-system":"ORIGINAL_PRODUCTS[1].imageUrl",
-    "smart-business-dashboard":"'/assets/aistudio/image_c9ab292c_b6f9dfba.jpg'",
-    "ai-business-assistant-kit":"'/assets/aistudio/image_47e8e5d8_c3dfe273.jpg'",
-    "complete":"ORIGINAL_PRODUCTS[0].imageUrl",
-    "focus":"'/src/assets/images/hero_slide_guides_tablets_1797582063480.jpg'",
+  const driveFileKeys = {
+    "launch": "01-launch-box",
+    "personal-finance-system": "02-personal-finance",
+    "smart-business-dashboard": "03-smart-dashboard",
+    "ai-business-assistant-kit": "04-ai-assistant",
+    "complete": "05-full-bundle-99",
+    "focus": "00-free-productivity-gift",
   };
   const index = Object.fromEntries(catalog.map(p=>[p.slug,p]));
   const title = {
@@ -40,8 +40,9 @@ export function entries(catalog) {
       hasFreeSample:slug==="ai-business-assistant-kit",
       freeSamplePdfUrl: slug==="ai-business-assistant-kit"?"/10-arabic-ai-prompts.pdf":undefined,
       packageRoot:bundle?"Digital Box":slug,packageContents:contents,
+      driveFileKey:driveFileKeys[slug],imageUrl:"/src/assets/images/cover-"+driveFileKeys[slug]+".png",
       formatComparison:{pdfTitle:"ملفات الحزمة",pdfPoints:[desc],htmlTitle:"التسليم",htmlPoints:["يُنسَّق التسليم يدويًا بعد تأكيد الطلب."]},
     };
-    return '{...'+JSON.stringify(item)+',imageUrl:'+images[slug]+'}';
+    return JSON.stringify(item);
   }).join(',\n');
 }

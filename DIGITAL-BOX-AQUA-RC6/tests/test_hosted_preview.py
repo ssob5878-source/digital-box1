@@ -1,7 +1,7 @@
 import hashlib, json, sys, unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"server"))
-from hosted_preview import ORIGINAL, application
+from hosted_preview import ORIGINAL, PRODUCT_COVERS, application
 class Preview(unittest.TestCase):
     def call(self,path,method="GET"):
         result={}
@@ -13,7 +13,7 @@ class Preview(unittest.TestCase):
         expected={"index.html","tsconfig.json","public/FREE-SAMPLE.pdf"}
         for folder in ("src","public/assets/aistudio"):
             expected.update(p.relative_to(ORIGINAL).as_posix() for p in (ORIGINAL/folder).rglob("*") if p.is_file())
-        self.assertEqual(set(manifest),expected)
+        self.assertEqual(set(manifest) | {p.lstrip("/") for p in PRODUCT_COVERS},expected)
         for name, sha in manifest.items():
             self.assertEqual(hashlib.sha256((ORIGINAL/name).read_bytes()).hexdigest(),sha,name)
 
@@ -44,6 +44,23 @@ class Preview(unittest.TestCase):
             self.assertTrue(body.startswith(b"\xff\xd8"))
         for route in ("/src/App.tsx","/assets/no-such-file.jpg","/original-ui/index.html","/FREE-SAMPLE.pdf"):
             self.assertTrue(self.call(route)[0]["status"].startswith("404"))
+
+    def test_product_covers_are_public_but_other_pngs_are_not(self):
+        self.assertEqual(len(PRODUCT_COVERS),6)
+        _, bundle=self.call("/assets/original-store.js")
+        for path in PRODUCT_COVERS:
+            with self.subTest(path=path):
+                result, body=self.call(path)
+                self.assertEqual(result["status"],"200 OK")
+                self.assertEqual(result["headers"]["Content-Type"],"image/png")
+                self.assertTrue(body.startswith(b"\x89PNG\r\n\x1a\n"))
+                self.assertEqual(body,(ORIGINAL/path.lstrip("/")).read_bytes())
+                self.assertIn(path.encode(),bundle)
+                self.assertTrue(any(
+                    f"driveFileKey:{quote}{Path(path).stem.removeprefix('cover-')}{quote},imageUrl:{quote}{path}{quote}".encode() in bundle
+                    for quote in map(chr, (34, 39, 96))
+                ), f"Incorrect driveFileKey or imageUrl: {path}")
+        self.assertTrue(self.call("/src/assets/images/unlisted.png")[0]["status"].startswith("404"))
 
     def test_public_catalog_and_closed_commerce(self):
         r,b=self.call("/api/catalog");self.assertEqual(json.loads(b),[])

@@ -4,6 +4,15 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 PUBLIC=(ROOT/"public").resolve()
 ORIGINAL=(ROOT/"original-ui").resolve()
+PRODUCT_COVERS = frozenset({
+    "/src/assets/images/cover-01-launch-box.png",
+    "/src/assets/images/cover-02-personal-finance.png",
+    "/src/assets/images/cover-03-smart-dashboard.png",
+    "/src/assets/images/cover-04-ai-assistant.png",
+    "/src/assets/images/cover-05-full-bundle-99.png",
+    "/src/assets/images/cover-00-free-productivity-gift.png",
+})
+
 STORE_ASSETS={
     "/assets/original-store.js": ("generated/assets/original-store.js","text/javascript; charset=utf-8"),
     "/assets/original-store.css": ("generated/assets/original-store.css","text/css; charset=utf-8"),
@@ -53,6 +62,8 @@ def application(env,start):
     if p in ("/", "/index.html", "/offers.html"):
         return response(start,"200 OK",(ORIGINAL/"generated/index.html").read_bytes(),"text/html; charset=utf-8")
     asset=STORE_ASSETS.get(p)
+    if p in PRODUCT_COVERS:
+        asset=(p.lstrip("/"),"image/png")
     if p.endswith(".jpg") and p.count("/")==4 and p.startswith("/src/assets/images/"):
         asset=(p.lstrip("/"),"image/jpeg")
     if p.endswith(".jpg") and p.count("/")==3 and p.startswith("/assets/aistudio/"):

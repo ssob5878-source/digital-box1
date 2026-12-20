@@ -24,6 +24,7 @@ try {
   // Keep the original source byte-for-byte. Adapt only commerce data in the temporary build copy.
   const catalog=JSON.parse(await text(join(root,'../public/catalog.json')));
   await adapt('src/data/catalog.ts', s=>{
+    s=replaceOne(s,'export interface DigitalProduct {','export interface DigitalProduct {\n  driveFileKey?: string;');
     s=replaceOne(s,'export const DIGITAL_PRODUCTS: DigitalProduct[]','const ORIGINAL_PRODUCTS: DigitalProduct[]');
     s=replaceOne(s,'export const DIGITAL_SERVICES: DigitalService[]','const ORIGINAL_SERVICES: DigitalService[]');
     // Search labels and all order messages read these same approved values.
