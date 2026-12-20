@@ -18,18 +18,144 @@ async function adapt(path, map){
   const f=join(stage,path);
   await writeFile(f,map(await text(f)));
 }
+// Theme styles are carried by the compiled storefront so the archived stylesheet and PWA assets stay intact.
+const themeCSS = `
+.dbx-theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  color: #d8b467;
+  background: #111116;
+  border: 1px solid #806537;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.dbx-theme-toggle:hover { background: #221c13; }
+.dbx-theme-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.dbx-theme-toggle svg { width: 18px; height: 18px; }
+@media (max-width: 359px), (min-width: 768px) and (max-width: 880px) {
+  .dbx-contact-cta > span { display: none; }
+}
+html[data-dbx-light] { color-scheme: light; }
+html[data-dbx-light], html[data-dbx-light] body {
+  background: #f8f3e7;
+  color: #211b13;
+  scrollbar-color: #ae9463 #f8f3e7;
+}
+html[data-dbx-light] .dbx-theme-toggle {
+  color: #684715;
+  background: #fffaf0;
+  border-color: #ab8d56;
+}
+html[data-dbx-light] .dbx-theme-toggle:hover { background: #efe2c7; }
+/* Keep the full-bleed artwork subtle behind dark editorial copy in light mode. */
+html[data-dbx-light] .dbx-hero-backdrop img { opacity: .13; }
+html[data-dbx-light] .dbx-hero-backdrop > div[style] { background: transparent !important; }
+html[data-dbx-light] :is([class~="bg-[#070709]"], [class~="bg-[#070709]/70"], [class~="bg-[#0B0B0F]"], [class~="bg-[#0B0B0D]"]):not([aria-roledescription="carousel"], [aria-roledescription="carousel"] *, [class~="aspect-[4/3]"], [class~="aspect-[4/3]"] *) { background-color: #f8f3e7; }
+html[data-dbx-light] :is([class~="bg-[#111116]"], [class~="bg-[#111116]/90"], [class~="bg-[#16161D]"]):not([aria-roledescription="carousel"], [aria-roledescription="carousel"] *, [class~="aspect-[4/3]"], [class~="aspect-[4/3]"] *) { background-color: #fffcf5; }
+html[data-dbx-light] :is([class~="bg-[#070709]/85"], [class~="bg-[#070709]/90"]):not([aria-roledescription="carousel"], [aria-roledescription="carousel"] *, [class~="aspect-[4/3]"], [class~="aspect-[4/3]"] *) { background-color: rgba(248, 243, 231, .97); }
+html[data-dbx-light] :is([class~="bg-white/5"], [class~="bg-white/10"], [class~="bg-white/15"]):not([aria-roledescription="carousel"], [aria-roledescription="carousel"] *, [class~="aspect-[4/3]"], [class~="aspect-[4/3]"] *) { background-color: #e9dfca; }
+html[data-dbx-light] :is([class~="text-[#F5F3EE]"], [class~="text-[#F5F3EE]/95"], [class~="text-[#F5F3EE]/90"], [class~="text-[#F5F3EE]/85"], [class~="text-[#F5F3EE]/80"], [class~="text-[#F5F3EE]/75"], [class~="text-white"]):not([aria-roledescription="carousel"], [aria-roledescription="carousel"] *, [class~="aspect-[4/3]"], [class~="aspect-[4/3]"] *) { color: #262015; }
+html[data-dbx-light] :is([class~="text-[#A19D94]"], [class~="text-[#A19D94]/80"], [class~="text-[#A19D94]/75"], [class~="text-[#A19D94]/70"]):not([aria-roledescription="carousel"], [aria-roledescription="carousel"] *, [class~="aspect-[4/3]"], [class~="aspect-[4/3]"] *) { color: #5a5042; }
+html[data-dbx-light] :is([class~="text-[#D8B467]"], [class~="text-[#D8B467]/90"], [class~="text-[#D8B467]/75"], [class~="text-[#F2D99B]"], [class~="text-[#C9A45A]"]):not([aria-roledescription="carousel"], [aria-roledescription="carousel"] *, [class~="aspect-[4/3]"], [class~="aspect-[4/3]"] *) { color: #704b16; }
+html[data-dbx-light] :is([class~="border-white/5"], [class~="border-white/10"], [class~="border-white/12"], [class~="border-white/15"], [class~="border-white/20"], [class~="border-white/25"], [class~="border-white/30"]):not([aria-roledescription="carousel"], [aria-roledescription="carousel"] *, [class~="aspect-[4/3]"], [class~="aspect-[4/3]"] *) { border-color: #d5c8ac; }
+html[data-dbx-light] :is(input, select, textarea) { color: #262015; }
+html[data-dbx-light] :is(input, textarea)::placeholder { color: #665b4a; opacity: 1; }
+html[data-dbx-light] :is(a, button, input, select, textarea):focus-visible { outline-color: #805915; }
+html[data-dbx-light] :is([class~="hover:bg-[#111116]"],[class~="hover:bg-[#0B0B0F]"]):hover { background-color: #efe2c7; }
+html[data-dbx-light] :is([class~="hover:text-[#F5F3EE]"],[class~="hover:text-[#D8B467]"]):hover:not([aria-roledescription="carousel"], [aria-roledescription="carousel"] *, [class~="aspect-[4/3]"], [class~="aspect-[4/3]"] *) { color: #684715; }
+html[data-dbx-light] [class~="divide-white/10"] > :not(:last-child) { border-color: #d5c8ac; }
+`;
+const themeToggleSource = `
+import { Moon, Sun } from 'lucide-react';
+import { useLayoutEffect, useState } from 'react';
+
+const STORAGE_KEY = 'digital-box-theme';
+const STYLE = ${JSON.stringify(themeCSS)};
+
+export function StoreThemeToggle() {
+  const [light, setLight] = useState(() => {
+    try { return window.localStorage.getItem(STORAGE_KEY) === 'light'; }
+    catch { return false; }
+  });
+
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    root.toggleAttribute('data-dbx-light', light);
+    return () => root.removeAttribute('data-dbx-light');
+  }, [light]);
+
+  function toggle() {
+    const next = !light;
+    setLight(next);
+    try { window.localStorage.setItem(STORAGE_KEY, next ? 'light' : 'dark'); }
+    catch { /* Theme still works when storage is blocked. */ }
+  }
+
+  return (
+    <>
+      <style>{STYLE}</style>
+      <button
+        type="button"
+        className="dbx-theme-toggle"
+        aria-label="الوضع الفاتح"
+        aria-pressed={light}
+        title={light ? 'التبديل إلى الوضع الداكن' : 'التبديل إلى الوضع الفاتح'}
+        onClick={toggle}
+      >
+        {light ? <Moon aria-hidden="true" /> : <Sun aria-hidden="true" />}
+      </button>
+    </>
+  );
+}
+`;
+
 try {
   await cp(join(root,'src'),join(stage,'src'),{recursive:true});
   await cp(join(root,'index.html'),join(stage,'index.html'));
   // Keep the original source byte-for-byte. Apply storefront adjustments in the temporary build copy.
+  await writeFile(join(stage,'src/components/StoreThemeToggle.tsx'),themeToggleSource);
+  await adapt('src/components/HeroSection.tsx',s=>
+    replaceOne(s,'className="pointer-events-none absolute inset-0 overflow-hidden"','className="dbx-hero-backdrop pointer-events-none absolute inset-0 overflow-hidden"'));
+  await adapt('src/index.css',s=>s+'\n@source not "./components/StoreThemeToggle.tsx";\n');
+  await adapt('src/components/Navbar.tsx',s=>{
+    s=replaceOne(s,"import { useEffect, useState } from 'react';","import { useEffect, useState } from 'react';\nimport { StoreThemeToggle } from './StoreThemeToggle';");
+    s=replaceOne(s,'<div className="flex items-center gap-2 shrink-0">','<div className="flex items-center gap-2 shrink-0">\n          <StoreThemeToggle />');
+    s=replaceOne(s,'href={buildDirectWhatsAppUrl()}','href={buildDirectWhatsAppUrl()}\n            aria-label="تواصل واتساب"');
+    return replaceOne(s,'className="btn-sheen inline-flex','className="dbx-contact-cta btn-sheen inline-flex');
+  });
   const catalog=JSON.parse(await text(join(root,'../public/catalog.json')));
   await adapt('src/data/catalog.ts', s=>{
     s=replaceOne(s,'export interface DigitalProduct {','export interface DigitalProduct {\n  driveFileKey?: string;\n  previewOnly?: boolean;');
     s=replaceOne(s,'export const DIGITAL_PRODUCTS: DigitalProduct[]','const ORIGINAL_PRODUCTS: DigitalProduct[]');
     s=replaceOne(s,'export const DIGITAL_SERVICES: DigitalService[]','const ORIGINAL_SERVICES: DigitalService[]');
     // Search labels and all order messages read these same approved values.
-    return s+'\nexport const DIGITAL_PRODUCTS: DigitalProduct[] = [\n'+entries(catalog)+
-      '\n];\nexport const DIGITAL_SERVICES = ORIGINAL_SERVICES.map(s=>({...s,startingPriceLabel:"عرض سعر يدوي",startingPriceValue:0,currency:"SAR"}));'+
+    const book = `
+const originalBook = ORIGINAL_PRODUCTS.find(p => p.id === 'digital-commerce-pro');
+if (!originalBook) throw Error('Original DIGITAL COMMERCE PRO card is missing');
+const commerceBook: DigitalProduct = {
+  ...originalBook,
+  driveFileKey: '06-dcp-book',
+  priceLabel: '$19',
+  priceValue: 19,
+  currency: 'USD',
+  priceNote: 'تأكيد يدوي عبر واتساب',
+  directWhatsappOrder: false,
+  hasFreeSample: false,
+  freeSamplePdfUrl: undefined,
+  formats: ['كتاب رقمي', '12 فصلاً عملياً', '10 ملاحق تطبيقية'],
+  formatComparison: {
+    pdfTitle: 'محتوى الكتاب',
+    pdfPoints: ['12 فصلاً عملياً لبناء المنتجات الرقمية وتسعيرها وبيعها.', '10 ملاحق تطبيقية تتضمن نماذج وحاسبات وأفكاراً جاهزة.'],
+    htmlTitle: 'الطلب والتسليم',
+    htmlPoints: ['تُنسّق تفاصيل الطلب والتسليم يدوياً عبر واتساب؛ لا يوجد دفع إلكتروني أو تنزيل مباشر.'],
+  },
+};
+`;
+    return s+book+'\nexport const DIGITAL_PRODUCTS: DigitalProduct[] = [\n'+entries(catalog)+
+      ',\ncommerceBook\n];\nexport const DIGITAL_SERVICES = ORIGINAL_SERVICES.map(s=>({...s,startingPriceLabel:"عرض سعر يدوي",startingPriceValue:0,currency:"SAR"}));'+
       '\nconst guideSample = ORIGINAL_PRODUCTS.find(p=>p.sampleChapters?.length);\n'+
       'if (!guideSample) throw Error("Original commerce guide sample is missing");\n'+
       'export const FLAGSHIP_SAMPLE: DigitalProduct = {...guideSample,title:"عينة مجانية من دليل التجارة الرقمية",previewOnly:true};\n'+
