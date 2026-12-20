@@ -21,16 +21,18 @@ async function adapt(path, map){
 try {
   await cp(join(root,'src'),join(stage,'src'),{recursive:true});
   await cp(join(root,'index.html'),join(stage,'index.html'));
-  // Keep the original source byte-for-byte. Adapt only commerce data in the temporary build copy.
+  // Keep the original source byte-for-byte. Apply storefront adjustments in the temporary build copy.
   const catalog=JSON.parse(await text(join(root,'../public/catalog.json')));
   await adapt('src/data/catalog.ts', s=>{
-    s=replaceOne(s,'export interface DigitalProduct {','export interface DigitalProduct {\n  driveFileKey?: string;');
+    s=replaceOne(s,'export interface DigitalProduct {','export interface DigitalProduct {\n  driveFileKey?: string;\n  previewOnly?: boolean;');
     s=replaceOne(s,'export const DIGITAL_PRODUCTS: DigitalProduct[]','const ORIGINAL_PRODUCTS: DigitalProduct[]');
     s=replaceOne(s,'export const DIGITAL_SERVICES: DigitalService[]','const ORIGINAL_SERVICES: DigitalService[]');
     // Search labels and all order messages read these same approved values.
     return s+'\nexport const DIGITAL_PRODUCTS: DigitalProduct[] = [\n'+entries(catalog)+
       '\n];\nexport const DIGITAL_SERVICES = ORIGINAL_SERVICES.map(s=>({...s,startingPriceLabel:"عرض سعر يدوي",startingPriceValue:0,currency:"SAR"}));'+
-      '\nexport const FLAGSHIP_SAMPLE: DigitalProduct = {...DIGITAL_PRODUCTS[0],title:"عينة مجانية من دليل التجارة الرقمية",hasFreeSample:true,sampleChapters:ORIGINAL_PRODUCTS.find(p=>p.sampleChapters?.length)?.sampleChapters};\n';
+      '\nconst guideSample = ORIGINAL_PRODUCTS.find(p=>p.sampleChapters?.length);\n'+
+      'if (!guideSample) throw Error("Original commerce guide sample is missing");\n'+
+      'export const FLAGSHIP_SAMPLE: DigitalProduct = {...guideSample,title:"عينة مجانية من دليل التجارة الرقمية",previewOnly:true};\n';
   });
   await adapt('src/App.tsx',s=>{
     s=replaceOne(s,'  DIGITAL_PRODUCTS,','  DIGITAL_PRODUCTS,\n  FLAGSHIP_SAMPLE,');
@@ -39,6 +41,21 @@ try {
   });
   await adapt('src/components/QuickOrderModal.tsx',s=>
     replaceOne(s,'DIGITAL_PRODUCTS.map((p) => (','DIGITAL_PRODUCTS.filter((p) => p.id !== "focus").map((p) => ('));
+  await adapt('src/components/HowToOrderSection.tsx',s=>{
+    s=replaceOne(s,"              والاستلام مباشرة معك عبر المحادثة الرسمية.\n            </p>",
+      "              والاستلام مباشرة معك عبر المحادثة الرسمية.\n            </p>\n            <p className=\"mt-2 text-sm sm:text-base leading-relaxed text-[#A19D94]\">\n              لطلبات السعودية: استخدم زر «تواصل واتساب» لتنسيق طلبك. السداد بتحويل بنكي سعودي محلي، وتُسلَّم الملفات بعد تأكيد التحويل يدويًا.\n            </p>");
+    return replaceOne(s,'وسائل التحصيل المعتمدة (5 وسائل)','وسائل التحصيل داخل اليمن (5 وسائل)');
+  });
+  await adapt('src/components/ProductsSection.tsx',s=>
+    replaceOne(s,'ابحث بالاسم أو الرمز (مثل DIGITAL COMMERCE PRO)...','ابحث باسم الحزمة'));
+  await adapt('src/components/SampleReaderModal.tsx',s=>{
+    s=replaceOne(s,"معاينة العينة المجانية · {product.code}","معاينة العينة المجانية{product.previewOnly ? '' : ` · ${product.code}`}");
+    s=replaceOne(s,"هذه عينة تعريفية من الفصلين الأول والثاني ضمن حزمة {product.packageRoot}",
+      "هذه عينة تعريفية من الفصلين الأول والثاني {product.previewOnly ? 'من دليل التجارة الرقمية.' : `ضمن حزمة ${product.packageRoot}`}");
+    s=replaceOne(s,"            onClick={() => {\n              onClose();\n              onOrderProduct(product);\n            }}","            onClick={() => {\n              onClose();\n              if (!product.previewOnly) onOrderProduct(product);\n            }}");
+    return replaceOne(s,"<MessageCircle className=\"h-4 w-4 shrink-0\" aria-hidden=\"true\" />\n            <span>اطلب النسخة الكاملة ({product.priceLabel})</span>",
+      "{product.previewOnly ? <X className=\"h-4 w-4 shrink-0\" aria-hidden=\"true\" /> : <MessageCircle className=\"h-4 w-4 shrink-0\" aria-hidden=\"true\" />}\n            <span>{product.previewOnly ? 'العودة إلى المتجر' : `اطلب النسخة الكاملة (${product.priceLabel})`}</span>");
+  });
   await adapt('src/components/Footer.tsx',s=>{
     s=replaceOne(s,'  const currentYear = new Date().getFullYear();\n','');
     s=replaceOne(s,'© {currentYear} {STORE_CONFIG.brandArabic}. جميع الحقوق محفوظة.',copyright);

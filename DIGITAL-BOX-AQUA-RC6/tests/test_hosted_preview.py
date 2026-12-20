@@ -45,6 +45,16 @@ class Preview(unittest.TestCase):
         for route in ("/src/App.tsx","/assets/no-such-file.jpg","/original-ui/index.html","/FREE-SAMPLE.pdf"):
             self.assertTrue(self.call(route)[0]["status"].startswith("404"))
 
+    def test_saudi_order_help_and_standalone_guide_preview(self):
+        _, bundled=self.call("/assets/original-store.js")
+        script=bundled.decode()
+        for label in (
+            "تحويل بنكي سعودي محلي", "تأكيد التحويل يدويًا", "وسائل التحصيل داخل اليمن",
+            "عينة مجانية من دليل التجارة الرقمية", "العودة إلى المتجر", "ابحث باسم الحزمة",
+        ):
+            self.assertTrue(label in script,f"Missing storefront label: {label}")
+        self.assertFalse("DIGITAL COMMERCE PRO)..." in script)
+
     def test_product_covers_are_public_but_other_pngs_are_not(self):
         self.assertEqual(len(PRODUCT_COVERS),6)
         _, bundle=self.call("/assets/original-store.js")
