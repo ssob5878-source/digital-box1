@@ -6,11 +6,11 @@ from postgres_catalog import connect, load_catalog, seed_catalog, get_catalog, u
 class CatalogTest(unittest.TestCase):
     def test_catalog_roundtrip(self):
         products=load_catalog()
-        self.assertEqual(len(products),12)
-        self.assertEqual(seed_catalog(products),12)
+        self.assertEqual(len(products),15)
+        self.assertEqual(seed_catalog(products),15)
         self.assertEqual(seed_catalog(products),0)
         stored={p["slug"]:p for p in get_catalog()}
-        self.assertEqual(len(stored),12)
+        self.assertEqual(len(stored),15)
         for p in products:
             self.assertEqual(stored[p["slug"]]["price_cents"],p["price_cents"])
             self.assertEqual(stored[p["slug"]]["name"],p["name"])

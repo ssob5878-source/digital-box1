@@ -15,10 +15,11 @@ class Preview(unittest.TestCase):
         self.assertEqual(json.loads(self.call("/catalog.json")[1]),[])
         self.assertEqual(self.call("/catalog.js")[1],b"const catalog = [];")
         html=self.call("/")[1].decode()
-        self.assertNotIn("12 منتجًا رقميًا",html)
+        self.assertIn("${products.length} منتجًا رقميًا",html)
         self.assertNotIn("[products[1],products[0],products[2]]",html)
         self.assertIn("لا توجد منتجات معتمدة حاليًا",html)
-        for slug in ("ai","biz","brand","content","engineering","finance","focus","launch","store","study","web","workflow"):
+        for slug in ("ai","biz","brand","content","engineering","finance","focus","launch","store","study","web","workflow",
+                     "ai-business-assistant-kit","smart-business-dashboard","personal-finance-system"):
             self.assertTrue(self.call("/previews/"+slug+"/sample.html")[0]["status"].startswith("404"))
         self.assertTrue(self.call("/10-arabic-ai-prompts.pdf")[0]["status"].startswith("404"))
         for p in ("//catalog.js","//catalog.json","//previews/ai/sample.html","/previews//ai/sample.html","/catalog.json/","//10-arabic-ai-prompts.pdf"):

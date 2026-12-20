@@ -603,5 +603,163 @@
     "color": "#6172ad",
     "dark": "#103c48",
     "tint": "#d9f3f4"
+  },
+  {
+    "id": "ai-business-assistant-kit",
+    "slug": "ai-business-assistant-kit",
+    "name": "حزمة مساعد الأعمال بالذكاء الاصطناعي",
+    "name_en": "AI Business Assistant Kit",
+    "category": "الذكاء الاصطناعي",
+    "tags": [
+      "الذكاء الاصطناعي",
+      "عربي",
+      "رقمي",
+      "Nexora"
+    ],
+    "audience": "الذكاء الاصطناعي",
+    "description": "مكتبة عربية وإنجليزية فيها 108 أوامر عملية موزعة على 9 مجالات عمل.",
+    "long_description": "تصفح الأوامر دون اتصال في مكتبة HTML، واقرأ 20 مثالًا وقائمة حوكمة من 55 بندًا. الحزمة لا تتضمن اشتراكًا في أي نموذج.",
+    "price_cents": 3900,
+    "currency": "USD",
+    "license": "Usage terms in LICENSE.txt and LICENSE_GUIDE.md; no resale",
+    "version": "2.0.0",
+    "status": "staging_review",
+    "requirements": "متصفح حديث، وقارئ PDF، ومحرر DOCX للقوالب. تشغيل الأوامر يحتاج أداة ذكاء اصطناعي منفصلة.",
+    "contents": [
+      "01_Interactive_Prompt_Library_EN_AR.html",
+      "02_AI_Assistant_Playbook_2026_EN.pdf",
+      "03_AI_Assistant_Playbook_2026_AR.pdf",
+      "04_Editable_Input_Briefs_EN.docx",
+      "05_Editable_Input_Briefs_AR.docx",
+      "06_Prompts_Database_108.json",
+      "07_Governance_Checklist_55_Points.md"
+    ],
+    "features": [
+      "108 أوامر موزعة على 9 مجالات",
+      "20 مثالًا عمليًا وقائمة حوكمة",
+      "دليلان PDF وقوالب Word عربية وإنجليزية"
+    ],
+    "faq": "docs/FAQ.md",
+    "changelog": "docs/CHANGELOG.md",
+    "usage_policy": "LICENSE.txt",
+    "seo": {
+      "title": "حزمة مساعد الأعمال بالذكاء الاصطناعي | DIGITAL BOX",
+      "description": "مكتبة عربية وإنجليزية فيها 108 أوامر عملية موزعة على 9 مجالات عمل.",
+      "og_image": "/previews/ai-business-assistant-kit/cover.svg"
+    },
+    "previews": {
+      "cover": "/previews/ai-business-assistant-kit/cover.svg",
+      "thumbnail": "/previews/ai-business-assistant-kit/thumbnail.svg",
+      "sample": "/previews/ai-business-assistant-kit/sample.html",
+      "screenshot": "/previews/ai-business-assistant-kit/screenshot.png"
+    },
+    "color": "#117e7c",
+    "dark": "#103c48",
+    "tint": "#d9f3f4"
+  },
+  {
+    "id": "smart-business-dashboard",
+    "slug": "smart-business-dashboard",
+    "name": "لوحة الأعمال الذكية",
+    "name_en": "Smart Business Dashboard",
+    "category": "الأعمال",
+    "tags": [
+      "الأعمال",
+      "عربي",
+      "رقمي",
+      "Nexora"
+    ],
+    "audience": "الأعمال",
+    "description": "لوحة Excel لمتابعة مؤشرات الأعمال والمبيعات والمصروفات والفواتير.",
+    "long_description": "أربع نسخ Excel: عربية وإنجليزية، لكل منهما نسخة نموذجية وأخرى فارغة. تتضمن كل نسخة 15 ورقة مترابطة ودليلًا للاستخدام.",
+    "price_cents": 2900,
+    "currency": "USD",
+    "license": "Usage terms in LICENSE.txt and LICENSE_GUIDE.md; no resale",
+    "version": "2.0.0",
+    "status": "staging_review",
+    "requirements": "Microsoft Excel أو تطبيق متوافق مع XLSX، وقارئ PDF.",
+    "contents": [
+      "01_Smart_Business_Dashboard_V2_EN_Sample.xlsx",
+      "02_Smart_Business_Dashboard_V2_EN_Blank.xlsx",
+      "03_Smart_Business_Dashboard_V2_AR_RTL_Sample.xlsx",
+      "04_Smart_Business_Dashboard_V2_AR_RTL_Blank.xlsx",
+      "05_User_Guide_EN.pdf",
+      "06_User_Guide_AR.pdf"
+    ],
+    "features": [
+      "15 ورقة عمل لكل ملف",
+      "نسخة نموذجية ونسخة فارغة بكل لغة",
+      "مؤشرات الأعمال والفواتير والتدفق النقدي"
+    ],
+    "faq": "docs/FAQ.md",
+    "changelog": "docs/CHANGELOG.md",
+    "usage_policy": "LICENSE.txt",
+    "seo": {
+      "title": "لوحة الأعمال الذكية | DIGITAL BOX",
+      "description": "لوحة Excel لمتابعة مؤشرات الأعمال والمبيعات والمصروفات والفواتير.",
+      "og_image": "/previews/smart-business-dashboard/cover.svg"
+    },
+    "previews": {
+      "cover": "/previews/smart-business-dashboard/cover.svg",
+      "thumbnail": "/previews/smart-business-dashboard/thumbnail.svg",
+      "sample": "/previews/smart-business-dashboard/sample.html",
+      "screenshot": "/previews/smart-business-dashboard/screenshot.png"
+    },
+    "color": "#356ba1",
+    "dark": "#103c48",
+    "tint": "#d9f3f4"
+  },
+  {
+    "id": "personal-finance-system",
+    "slug": "personal-finance-system",
+    "name": "نظام المالية الشخصية",
+    "name_en": "Personal Finance System",
+    "category": "الأعمال",
+    "tags": [
+      "الأعمال",
+      "عربي",
+      "رقمي",
+      "Nexora"
+    ],
+    "audience": "الأعمال",
+    "description": "ملفات Excel للميزانية الشخصية والديون والادخار، مع حاسبة تعمل دون اتصال.",
+    "long_description": "أربع نسخ عربية وإنجليزية، نموذجية وفارغة. تضم كل نسخة 10 أوراق مترابطة مع دليلين وحاسبة لمدى كفاية السيولة وسداد الديون.",
+    "price_cents": 1900,
+    "currency": "USD",
+    "license": "Usage terms in LICENSE.txt and LICENSE_GUIDE.md; no resale",
+    "version": "2.0.0",
+    "status": "staging_review",
+    "requirements": "Microsoft Excel أو تطبيق متوافق مع XLSX، ومتصفح حديث للحاسبة، وقارئ PDF.",
+    "contents": [
+      "01_Personal_Finance_V2_EN_Sample.xlsx",
+      "02_Personal_Finance_V2_EN_Blank.xlsx",
+      "03_Personal_Finance_V2_AR_RTL_Sample.xlsx",
+      "04_Personal_Finance_V2_AR_RTL_Blank.xlsx",
+      "05_Runway_Debt_Calculator_EN_AR.html",
+      "06_Personal_Finance_Guide_EN.pdf",
+      "07_Personal_Finance_Guide_AR.pdf"
+    ],
+    "features": [
+      "10 أوراق عمل لكل ملف",
+      "ميزانية وديون وادخار شهري",
+      "حاسبة سيولة وديون تعمل محليًا"
+    ],
+    "faq": "docs/FAQ.md",
+    "changelog": "docs/CHANGELOG.md",
+    "usage_policy": "LICENSE.txt",
+    "seo": {
+      "title": "نظام المالية الشخصية | DIGITAL BOX",
+      "description": "ملفات Excel للميزانية الشخصية والديون والادخار، مع حاسبة تعمل دون اتصال.",
+      "og_image": "/previews/personal-finance-system/cover.svg"
+    },
+    "previews": {
+      "cover": "/previews/personal-finance-system/cover.svg",
+      "thumbnail": "/previews/personal-finance-system/thumbnail.svg",
+      "sample": "/previews/personal-finance-system/sample.html",
+      "screenshot": "/previews/personal-finance-system/screenshot.png"
+    },
+    "color": "#725492",
+    "dark": "#103c48",
+    "tint": "#d9f3f4"
   }
 ]

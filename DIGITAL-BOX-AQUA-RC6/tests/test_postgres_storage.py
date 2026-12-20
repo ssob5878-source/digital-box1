@@ -7,12 +7,12 @@ from postgres_storage import import_packages, consume_download
 
 class StorageTest(unittest.TestCase):
     def test_private_import_and_download(self):
-        self.assertEqual(import_packages(),12)
-        self.assertEqual(import_packages(),12)
+        self.assertEqual(import_packages(),15)
+        self.assertEqual(import_packages(),15)
         token=secrets.token_urlsafe(32)
         digest=hashlib.sha256(token.encode()).hexdigest()
         with connect() as c:
-            self.assertEqual(c.execute("SELECT count(*) FROM digital_box.private_packages").fetchone()[0],12)
+            self.assertEqual(c.execute("SELECT count(*) FROM digital_box.private_packages").fetchone()[0],15)
             self.assertTrue(c.execute("SELECT rowsecurity FROM pg_tables WHERE schemaname='digital_box' AND tablename='private_packages'").fetchone()[0])
             uid=c.execute("INSERT INTO digital_box.customers(auth_subject) VALUES ('storage-test-owner') RETURNING id").fetchone()[0]
             oid=c.execute("INSERT INTO digital_box.orders(customer_id,subtotal_cents) VALUES (%s,699) RETURNING id",(uid,)).fetchone()[0]

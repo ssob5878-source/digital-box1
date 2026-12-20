@@ -1,0 +1,53 @@
+{
+  "id": "ai-business-assistant-kit",
+  "slug": "ai-business-assistant-kit",
+  "name": "حزمة مساعد الأعمال بالذكاء الاصطناعي",
+  "name_en": "AI Business Assistant Kit",
+  "category": "الذكاء الاصطناعي",
+  "tags": [
+    "الذكاء الاصطناعي",
+    "عربي",
+    "رقمي",
+    "Nexora"
+  ],
+  "audience": "الذكاء الاصطناعي",
+  "description": "مكتبة عربية وإنجليزية فيها 108 أوامر عملية موزعة على 9 مجالات عمل.",
+  "long_description": "تصفح الأوامر دون اتصال في مكتبة HTML، واقرأ 20 مثالًا وقائمة حوكمة من 55 بندًا. الحزمة لا تتضمن اشتراكًا في أي نموذج.",
+  "price_cents": 3900,
+  "currency": "USD",
+  "license": "Usage terms in LICENSE.txt and LICENSE_GUIDE.md; no resale",
+  "version": "2.0.0",
+  "status": "staging_review",
+  "requirements": "متصفح حديث، وقارئ PDF، ومحرر DOCX للقوالب. تشغيل الأوامر يحتاج أداة ذكاء اصطناعي منفصلة.",
+  "contents": [
+    "01_Interactive_Prompt_Library_EN_AR.html",
+    "02_AI_Assistant_Playbook_2026_EN.pdf",
+    "03_AI_Assistant_Playbook_2026_AR.pdf",
+    "04_Editable_Input_Briefs_EN.docx",
+    "05_Editable_Input_Briefs_AR.docx",
+    "06_Prompts_Database_108.json",
+    "07_Governance_Checklist_55_Points.md"
+  ],
+  "features": [
+    "108 أوامر موزعة على 9 مجالات",
+    "20 مثالًا عمليًا وقائمة حوكمة",
+    "دليلان PDF وقوالب Word عربية وإنجليزية"
+  ],
+  "faq": "docs/FAQ.md",
+  "changelog": "docs/CHANGELOG.md",
+  "usage_policy": "LICENSE.txt",
+  "seo": {
+    "title": "حزمة مساعد الأعمال بالذكاء الاصطناعي | DIGITAL BOX",
+    "description": "مكتبة عربية وإنجليزية فيها 108 أوامر عملية موزعة على 9 مجالات عمل.",
+    "og_image": "/previews/ai-business-assistant-kit/cover.svg"
+  },
+  "previews": {
+    "cover": "/previews/ai-business-assistant-kit/cover.svg",
+    "thumbnail": "/previews/ai-business-assistant-kit/thumbnail.svg",
+    "sample": "/previews/ai-business-assistant-kit/sample.html",
+    "screenshot": "/previews/ai-business-assistant-kit/screenshot.png"
+  },
+  "color": "#117e7c",
+  "dark": "#103c48",
+  "tint": "#d9f3f4"
+}

@@ -6,12 +6,11 @@ ROOT=Path(__file__).resolve().parents[1]
 PUBLIC=(ROOT/"public").resolve()
 # Explicit release allowlist; draft products stay private.
 APPROVED_SLUGS=frozenset()
-CAT=[p for p in json.loads((PUBLIC/"catalog.json").read_text(encoding="utf-8"))
-     if p["slug"] in APPROVED_SLUGS]
+SOURCE_CATALOG=json.loads((PUBLIC/"catalog.json").read_text(encoding="utf-8"))
+CAT=[p for p in SOURCE_CATALOG if p["slug"] in APPROVED_SLUGS]
 CAT_SLUGS=frozenset(p["slug"] for p in CAT)
 def hosted_html(html):
     html=html.replace("[products[1],products[0],products[2]].map(pack)", "products.slice(0,3).map(pack)")
-    html=html.replace("12 منتجًا رقميًا", "${products.length} منتجًا رقميًا")
     if not CAT:
         html=html.replace("لا توجد نتائج مطابقة. جرّب تغيير البحث أو التصنيف.", "لا توجد منتجات معتمدة حاليًا. ستضاف المنتجات بعد مراجعتها.")
         html=html.replace("${products.map(card).join('')}", '<div class="empty">لا توجد منتجات معتمدة حاليًا. ستضاف المنتجات بعد مراجعتها.</div>')
@@ -39,7 +38,7 @@ def application(env,start):
                 from postgres_catalog import connect
                 with connect() as c:
                     n=c.execute("SELECT count(*) FROM digital_box.private_packages").fetchone()[0]
-                db="connected" if n==12 else "incomplete"
+                db="connected" if n==len(SOURCE_CATALOG) else "incomplete"
             except Exception: db="unavailable"
         return response(start,"200 OK",{"status":"ok","release":RELEASE,"mode":"read-only-preview","database":db,"sales_enabled":False,"orders_enabled":False,"products":len(CAT)})
     if p=="/api/config": return response(start,"200 OK",{"test_mode":False,"sales_enabled":False,"orders_enabled":False,"currency":"USD"})

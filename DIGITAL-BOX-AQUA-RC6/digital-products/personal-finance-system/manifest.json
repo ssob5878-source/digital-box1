@@ -1,0 +1,77 @@
+{
+  "slug": "personal-finance-system",
+  "version": "2.0.0",
+  "copyright": "© 2026 Saeed pro. جميع الحقوق محفوظة. يُمنع النسخ أو إعادة البيع أو التوزيع دون إذن خطي.",
+  "files": [
+    {
+      "path": "00_QUICK_START_GUIDE.md",
+      "bytes": 277,
+      "sha256": "ff4f2b883478741de95b76b1affe484e6e0a5374b7139df3a42975f9849ed3a9"
+    },
+    {
+      "path": "01_Personal_Finance_V2_EN_Sample.xlsx",
+      "bytes": 27085,
+      "sha256": "db2685a0b6f792197f2d34994d22545e7ce932464095c8991a63d272ca5eb761"
+    },
+    {
+      "path": "02_Personal_Finance_V2_EN_Blank.xlsx",
+      "bytes": 25677,
+      "sha256": "9d3d2a5f9568ef55007983803f52effbe7058f99efaf2c2fffcdd4930e7e1d2e"
+    },
+    {
+      "path": "03_Personal_Finance_V2_AR_RTL_Sample.xlsx",
+      "bytes": 27500,
+      "sha256": "e48b8c4e821e7f0fa19efc45ee5da132b29b34c46fb70141a46ba063e20d4a63"
+    },
+    {
+      "path": "04_Personal_Finance_V2_AR_RTL_Blank.xlsx",
+      "bytes": 26014,
+      "sha256": "aee4086ad2d6cec59cc79815fd2f113d09e54d3567ab693f0bd7ee0dc0fa946e"
+    },
+    {
+      "path": "05_Runway_Debt_Calculator_EN_AR.html",
+      "bytes": 9307,
+      "sha256": "dce24483d87716112aae70f0cf6e146b1c31e94e1b67c71a49b8e1f4b65fd71d"
+    },
+    {
+      "path": "06_Personal_Finance_Guide_EN.pdf",
+      "bytes": 41190,
+      "sha256": "16f32addbb9fa53dc57c45455f510e73aac488af2a057d6b3687c18557e38378"
+    },
+    {
+      "path": "07_Personal_Finance_Guide_AR.pdf",
+      "bytes": 59808,
+      "sha256": "cb6cfcbcf8547f819e9f96f4aff7d7e8dc0fbad8138fcf359bc12bb4947ec418"
+    },
+    {
+      "path": "LICENSE.txt",
+      "bytes": 231,
+      "sha256": "6b64c72fa03984726138a60dd0dbeec2b8a79427a5e3c1c496701f487379b9ee"
+    },
+    {
+      "path": "LICENSE_GUIDE.md",
+      "bytes": 221,
+      "sha256": "ffc46c3350af193604576229376480c01a5706c4d7a90c2a14fa64b207288236"
+    },
+    {
+      "path": "README.md",
+      "bytes": 255,
+      "sha256": "0367acface3225c5cb0ebc5ecc16122626f8479aa05678eb8275b6b434d86c69"
+    },
+    {
+      "path": "docs/CHANGELOG.md",
+      "bytes": 293,
+      "sha256": "47ef8e1d3efb4c0b21f263395133aa72a00b9f5666b14dac52dacfa0ffc59649"
+    },
+    {
+      "path": "docs/FAQ.md",
+      "bytes": 418,
+      "sha256": "69ec937763f2cdc638d585bd1a117fbc1bf0c13fe276ee24c8e5db10e5ce7747"
+    },
+    {
+      "path": "metadata.json",
+      "bytes": 2256,
+      "sha256": "479f6f8bf00ff3d18daf7844899141ce16bde3f85d6fb09f07aa8d92b4bd7dbc"
+    }
+  ]
+}
