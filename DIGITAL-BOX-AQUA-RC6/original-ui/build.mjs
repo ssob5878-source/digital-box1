@@ -55,7 +55,18 @@ try {
     s=replaceOne(s,"return COLLECTION_METHODS.filter((m) =>\n          prod.paymentMethods?.includes(m.name)","return ORDER_COLLECTION_METHODS.filter((m) =>\n          m.id === SAUDI_BANK_TRANSFER.id || prod.paymentMethods?.includes(m.name)");
     s=replaceOne(s,"return COLLECTION_METHODS;","return ORDER_COLLECTION_METHODS;");
     s=replaceOne(s,"? DIGITAL_PRODUCTS.map((p) => (","? orderProducts.map((p) => (");
-    return replaceOne(s,"{/* Step 2: 5 Collection Methods ONLY */}","{/* Step 2: Manual collection methods */}");
+    s=replaceOne(s,"{/* Step 2: 5 Collection Methods ONLY */}","{/* Step 2: Manual collection methods */}");
+    s=replaceOne(s,"  buildWhatsAppOrderMessage,","  buildDirectWhatsAppUrl,\n  buildWhatsAppOrderMessage,");
+    s=replaceOne(s,"  const whatsappUrl = buildWhatsAppOrderUrl(payload);\n  const formattedPreview = buildWhatsAppOrderMessage(payload);","  const isServiceQuote = payload.itemType === 'خدمة رقمية' && payload.priceLabel === 'عرض سعر يدوي';\n  const formattedPreview = isServiceQuote\n    ? [\n        'طلب عرض سعر',\n        `الخدمة: ${payload.itemName}`,\n        'سعر استرشادي يبدأ من 250 ر.س حسب النطاق',\n        'يرجى إرسال وصف مختصر للمشروع، ورقم واتساب النشاط، والمحتوى المتوفر.',\n        ...(payload.customerName?.trim() ? [`الاسم: ${payload.customerName.trim()}`] : []),\n        ...(payload.notes?.trim() ? [`ملاحظات إضافية: ${payload.notes.trim()}`] : []),\n      ].join('\\n')\n    : buildWhatsAppOrderMessage(payload);\n  const whatsappUrl = isServiceQuote ? buildDirectWhatsAppUrl(formattedPreview) : buildWhatsAppOrderUrl(payload);");
+    s=replaceOne(s,"الإجمالي / السعر المعلن","{isServiceQuote ? 'عرض سعر يدوي' : 'الإجمالي / السعر المعلن'}");
+    s=replaceOne(s,"{payload.priceLabel}","{isServiceQuote ? 'سعر استرشادي يبدأ من 250 ر.س حسب النطاق' : payload.priceLabel}");
+    return replaceOne(s,"<span>تأكيد وإرسال عبر واتساب</span>","<span>{isServiceQuote ? 'إرسال طلب عرض سعر عبر واتساب' : 'تأكيد وإرسال عبر واتساب'}</span>");
+  });
+  await adapt('src/components/ServicesSection.tsx',s=>
+    replaceOne(s,'{service.startingPriceLabel}',"{service.startingPriceLabel === 'عرض سعر يدوي' ? 'سعر استرشادي يبدأ من 250 ر.س حسب النطاق' : service.startingPriceLabel}"));
+  await adapt('src/components/ServiceDetailsModal.tsx',s=>{
+    s=replaceOne(s,'{service.startingPriceLabel}',"{service.startingPriceLabel === 'عرض سعر يدوي' ? 'سعر استرشادي يبدأ من 250 ر.س حسب النطاق' : service.startingPriceLabel}");
+    return replaceOne(s,"          {/* Deliverables */}","          {service.id === 'srv-landing-page' && (\n            <p className=\"text-xs leading-relaxed text-[#A19D94]\">\n              تبدأ مدة التنفيذ بعد اعتماد عرض السعر وتأكيد التحويل واستلام الشعار والصور والبيانات الأساسية.\n            </p>\n          )}\n\n          {/* Deliverables */}");
   });
   await adapt('src/components/HowToOrderSection.tsx',s=>{
     s=replaceOne(s,"              والاستلام مباشرة معك عبر المحادثة الرسمية.\n            </p>",
