@@ -1,0 +1,297 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cairo", "IBM Plex Sans Arabic", sans-serif;
+  --font-sans: "IBM Plex Sans Arabic", "Cairo", sans-serif;
+  --color-obsidian: #070709;
+  --color-charcoal: #111116;
+  --color-gold: #D8B467;
+  --color-bronze: #B68D40;
+  --color-ivory: #F5F3EE;
+  --color-muted: #A19D94;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #070709;
+    color: #F5F3EE;
+    overflow-x: hidden;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #070709;
+    letter-spacing: 0.005em;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Smooth radial ambient glow animation (compositor-only transform & opacity) */
+@keyframes goldDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(-2%, 2%, 0) scale(1.06);
+    opacity: 0.65;
+  }
+}
+
+@keyframes goldDriftAlt {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translate3d(2%, -2%, 0) scale(1.08);
+    opacity: 0.5;
+  }
+}
+
+.animate-gold-drift {
+  animation: goldDrift 14s ease-in-out infinite;
+}
+
+.animate-gold-drift-alt {
+  animation: goldDriftAlt 18s ease-in-out infinite;
+}
+
+/* Calm floating motion for Hero visual & badge (compositor-only transform) */
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
+.animate-gentle-float {
+  animation: gentleFloat 6s ease-in-out infinite;
+}
+
+/* Ken Burns smooth horizontal pan on active hero slide (transform only) */
+@keyframes kenBurnsZoom {
+  0% {
+    transform: scale(1.07) translate3d(-14px, 0, 0);
+  }
+  100% {
+    transform: scale(1.07) translate3d(14px, 0, 0);
+  }
+}
+
+@media (max-width: 420px) {
+  @keyframes kenBurnsZoom {
+    0% {
+      transform: scale(1.11) translate3d(-14px, 0, 0);
+    }
+    100% {
+      transform: scale(1.11) translate3d(14px, 0, 0);
+    }
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsZoom 5.6s ease-in-out infinite alternate;
+}
+
+.animate-ken-burns-paused {
+  animation-play-state: paused;
+}
+
+/* Full-bleed Hero background horizontal pan (transform only) */
+@keyframes heroPan {
+  0% {
+    transform: translateX(-22px) scale(1.1);
+  }
+  100% {
+    transform: translateX(22px) scale(1.1);
+  }
+}
+
+.animate-hero-pan {
+  animation: heroPan 9s ease-in-out infinite alternate;
+}
+
+/* Gentle breathing Ken Burns motion inside product showcase gallery (transform only) */
+@keyframes cardBreath {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.045) translate3d(0, 0, 0);
+  }
+}
+
+.animate-card-breath {
+  animation: cardBreath 4.6s ease-in-out infinite alternate;
+}
+
+/* Thin 5s progress bar animation using transform: scaleX only (RTL right-to-left) */
+@keyframes slideProgressRTL {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.animate-slide-progress {
+  transform-origin: right center;
+  animation: slideProgressRTL 5s linear forwards;
+}
+
+.animate-slide-progress-paused {
+  animation-play-state: paused;
+}
+
+/* Back-and-forth diagonal gold shimmer sweep every 3.8s on primary gold buttons */
+@keyframes goldShimmerSweep {
+  0% {
+    transform: translate3d(135%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  44% {
+    transform: translate3d(-135%, 0, 0) skewX(-22deg);
+    opacity: 1;
+  }
+  50% {
+    transform: translate3d(-135%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+  56% {
+    opacity: 0.9;
+  }
+  88% {
+    transform: translate3d(135%, 0, 0) skewX(-22deg);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(135%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+.btn-sheen:active {
+  transform: scale(0.98);
+}
+
+.btn-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.36) 50%,
+    transparent 100%
+  );
+  animation: goldShimmerSweep 3.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+
+/* Luxury card sheen + desktop subtle gold frame aura (compositor-only transform & opacity) */
+.card-sheen {
+  position: relative;
+  overflow: hidden;
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 240ms ease;
+}
+
+.card-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid rgba(216, 180, 103, 0.45);
+  opacity: 0;
+  transition: opacity 240ms ease;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .card-sheen:hover {
+    transform: translate3d(0, -3px, 0);
+  }
+
+  .card-sheen:hover::after {
+    opacity: 1;
+  }
+}
+
+/* Staggered scroll-reveal transition (compositor-only opacity + transform) */
+.reveal-section {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 550ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 550ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-section.reveal-pending {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+}
+
+.reveal-stagger {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 520ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--stagger-delay, 0ms);
+}
+
+.reveal-grid.reveal-pending .reveal-stagger {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-gold-drift,
+  .animate-gold-drift-alt,
+  .animate-gentle-float,
+  .animate-ken-burns,
+  .animate-hero-pan,
+  .animate-card-breath,
+  .animate-slide-progress {
+    animation: none !important;
+  }
+
+  .btn-sheen::after {
+    animation: none !important;
+    display: none;
+  }
+
+  .btn-sheen:active {
+    transform: none;
+  }
+
+  .card-sheen:hover {
+    transform: none;
+  }
+
+  .reveal-section,
+  .reveal-section.reveal-pending,
+  .reveal-stagger,
+  .reveal-grid.reveal-pending .reveal-stagger {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
