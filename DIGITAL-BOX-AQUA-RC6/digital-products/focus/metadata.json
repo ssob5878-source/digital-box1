@@ -11,21 +11,23 @@
   ],
   "audience": "الإنتاجية",
   "description": "لوحة مهام وعادات محلية مع مواعيد وتصنيف واستيراد وتصدير JSON.",
-  "long_description": "تتبع الإنجاز والتأخر والعادات حسب التاريخ، دون مزامنة سحابية أو إرسال بيانات.",
+  "long_description": "تتبّع المهام والعادات على الجهاز نفسه، مع دليل مصوّر للحفظ والنسخ الاحتياطي والاسترجاع على آيفون وأندرويد. لا توجد مزامنة تلقائية.",
   "price_cents": 499,
   "currency": "USD",
   "license": "Single purchaser commercial use",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "status": "staging_review",
   "requirements": "متصفح حديث ومحرر نصوص؛ محرر SVG عند وجود تصاميم متجهة.",
   "contents": [
     "exports/focus.html",
-    "exports/habits.csv"
+    "exports/habits.csv",
+    "docs/mobile-backup-ar.html"
   ],
   "features": [
     "لوحة مهام وعادات محلية مع مواعيد وتصنيف واستيراد وتصدير JSON.",
     "ترخيص ودليل استخدام",
-    "معاينات من المحتوى"
+    "معاينات من المحتوى",
+    "دليل جوال مصوّر للحفظ والتصدير والاسترجاع"
   ],
   "faq": "docs/FAQ.md",
   "changelog": "docs/CHANGELOG.md",
