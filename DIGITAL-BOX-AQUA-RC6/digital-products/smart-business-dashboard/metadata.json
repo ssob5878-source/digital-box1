@@ -1,0 +1,52 @@
+{
+  "id": "smart-business-dashboard",
+  "slug": "smart-business-dashboard",
+  "name": "لوحة الأعمال الذكية",
+  "name_en": "Smart Business Dashboard",
+  "category": "الأعمال",
+  "tags": [
+    "الأعمال",
+    "عربي",
+    "رقمي",
+    "Nexora"
+  ],
+  "audience": "الأعمال",
+  "description": "لوحة Excel لمتابعة مؤشرات الأعمال والمبيعات والمصروفات والفواتير.",
+  "long_description": "أربع نسخ Excel: عربية وإنجليزية، لكل منهما نسخة نموذجية وأخرى فارغة. تتضمن كل نسخة 15 ورقة مترابطة ودليلًا للاستخدام.",
+  "price_cents": 2900,
+  "currency": "USD",
+  "license": "Usage terms in LICENSE.txt and LICENSE_GUIDE.md; no resale",
+  "version": "2.0.0",
+  "status": "staging_review",
+  "requirements": "Microsoft Excel أو تطبيق متوافق مع XLSX، وقارئ PDF.",
+  "contents": [
+    "01_Smart_Business_Dashboard_V2_EN_Sample.xlsx",
+    "02_Smart_Business_Dashboard_V2_EN_Blank.xlsx",
+    "03_Smart_Business_Dashboard_V2_AR_RTL_Sample.xlsx",
+    "04_Smart_Business_Dashboard_V2_AR_RTL_Blank.xlsx",
+    "05_User_Guide_EN.pdf",
+    "06_User_Guide_AR.pdf"
+  ],
+  "features": [
+    "15 ورقة عمل لكل ملف",
+    "نسخة نموذجية ونسخة فارغة بكل لغة",
+    "مؤشرات الأعمال والفواتير والتدفق النقدي"
+  ],
+  "faq": "docs/FAQ.md",
+  "changelog": "docs/CHANGELOG.md",
+  "usage_policy": "LICENSE.txt",
+  "seo": {
+    "title": "لوحة الأعمال الذكية | DIGITAL BOX",
+    "description": "لوحة Excel لمتابعة مؤشرات الأعمال والمبيعات والمصروفات والفواتير.",
+    "og_image": "/previews/smart-business-dashboard/cover.svg"
+  },
+  "previews": {
+    "cover": "/previews/smart-business-dashboard/cover.svg",
+    "thumbnail": "/previews/smart-business-dashboard/thumbnail.svg",
+    "sample": "/previews/smart-business-dashboard/sample.html",
+    "screenshot": "/previews/smart-business-dashboard/screenshot.png"
+  },
+  "color": "#356ba1",
+  "dark": "#103c48",
+  "tint": "#d9f3f4"
+}

@@ -1,0 +1,77 @@
+{
+  "slug": "ai-business-assistant-kit",
+  "version": "2.0.0",
+  "copyright": "© 2026 Saeed pro. جميع الحقوق محفوظة. يُمنع النسخ أو إعادة البيع أو التوزيع دون إذن خطي.",
+  "files": [
+    {
+      "path": "00_QUICK_START_GUIDE.md",
+      "bytes": 398,
+      "sha256": "6fe2bf136781798f2c6b11bc693b7e0a5b9b32f93e5fb5098ac9b4d59472c173"
+    },
+    {
+      "path": "01_Interactive_Prompt_Library_EN_AR.html",
+      "bytes": 273049,
+      "sha256": "ff088543424f7a82b3f4fd5ba0d7be685b1aeca50caf2230f9a335fb0df38963"
+    },
+    {
+      "path": "02_AI_Assistant_Playbook_2026_EN.pdf",
+      "bytes": 121001,
+      "sha256": "129fbd5a6d287ee74712fa667c8c9063421ea81d4d2f19c7452a8c6880939ee1"
+    },
+    {
+      "path": "03_AI_Assistant_Playbook_2026_AR.pdf",
+      "bytes": 243325,
+      "sha256": "80590fe6e428f758dfddf2640dc2c10ebe5c8a69f37bc675dccc06ca1fcceae1"
+    },
+    {
+      "path": "04_Editable_Input_Briefs_EN.docx",
+      "bytes": 19220,
+      "sha256": "4b8befc0772e6ef93a9d1ca62f0e3706072ac8020ecc197480e42dfdf4b61db0"
+    },
+    {
+      "path": "05_Editable_Input_Briefs_AR.docx",
+      "bytes": 20204,
+      "sha256": "0752f294e6c053d0cf252e3796dd088497aae1ac2f45b7ec18c7a0a030da797b"
+    },
+    {
+      "path": "06_Prompts_Database_108.json",
+      "bytes": 273881,
+      "sha256": "7dcb0eb1fc34f5b908273404d4cfb5be1ed111a1748b63cd645dd4605cbbf7ab"
+    },
+    {
+      "path": "07_Governance_Checklist_55_Points.md",
+      "bytes": 12777,
+      "sha256": "e2bfa977b6490fa927277f4469f97c99f54335843c9d75837aafa6d9acddf166"
+    },
+    {
+      "path": "LICENSE.txt",
+      "bytes": 231,
+      "sha256": "6b64c72fa03984726138a60dd0dbeec2b8a79427a5e3c1c496701f487379b9ee"
+    },
+    {
+      "path": "LICENSE_GUIDE.md",
+      "bytes": 396,
+      "sha256": "c2fde88f42f10795e0462282820f1cb7780eb416174d92283c1ede1b8598677c"
+    },
+    {
+      "path": "README.md",
+      "bytes": 374,
+      "sha256": "4b15a2dc007ac9acf290f15d6e337bf75514f7bcde62eb5bd5e221054f6af60b"
+    },
+    {
+      "path": "docs/CHANGELOG.md",
+      "bytes": 293,
+      "sha256": "47ef8e1d3efb4c0b21f263395133aa72a00b9f5666b14dac52dacfa0ffc59649"
+    },
+    {
+      "path": "docs/FAQ.md",
+      "bytes": 461,
+      "sha256": "24e2d55d746d3d1b1cf82e6f19e62d0f0af49942c561c8fd0bf06e71da3fe914"
+    },
+    {
+      "path": "metadata.json",
+      "bytes": 2402,
+      "sha256": "d6200bbb6c9f4f9d18b9520d79b391976dd1d7e56c3db262d145f8e50afc1e42"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "slug": "smart-business-dashboard",
+  "version": "2.0.0",
+  "copyright": "© 2026 Saeed pro. جميع الحقوق محفوظة. يُمنع النسخ أو إعادة البيع أو التوزيع دون إذن خطي.",
+  "files": [
+    {
+      "path": "00_QUICK_START_GUIDE.md",
+      "bytes": 925,
+      "sha256": "37fcddaaf1131482301f12fea8763958a865661b3203e03608886ddd8e0b11f7"
+    },
+    {
+      "path": "01_Smart_Business_Dashboard_V2_EN_Sample.xlsx",
+      "bytes": 47323,
+      "sha256": "1d48437e0075f912010fff607c585031829b37b7dc020a23ba779580a0269b69"
+    },
+    {
+      "path": "02_Smart_Business_Dashboard_V2_EN_Blank.xlsx",
+      "bytes": 43426,
+      "sha256": "88060f716f07f346619e8c675461c309b65bae20fb97f8670a9a2085d292e503"
+    },
+    {
+      "path": "03_Smart_Business_Dashboard_V2_AR_RTL_Sample.xlsx",
+      "bytes": 47859,
+      "sha256": "62fd1292d83b7754a92da038a91ef784a6df554513e35048d8632cf1086bf74e"
+    },
+    {
+      "path": "04_Smart_Business_Dashboard_V2_AR_RTL_Blank.xlsx",
+      "bytes": 43868,
+      "sha256": "eb905396ce09708838efa68b3413100098a733622fd39747e1446c139ebdc0a0"
+    },
+    {
+      "path": "05_User_Guide_EN.pdf",
+      "bytes": 53555,
+      "sha256": "23872201685a0da8c475f2ae1d3b0d56c0ae15ffc623015e5f7316e4530e8546"
+    },
+    {
+      "path": "06_User_Guide_AR.pdf",
+      "bytes": 93544,
+      "sha256": "c069dae6119d52c9da8c028369131be2c68573dfbf921d03b2f7835d29ba6e20"
+    },
+    {
+      "path": "LICENSE.txt",
+      "bytes": 231,
+      "sha256": "6b64c72fa03984726138a60dd0dbeec2b8a79427a5e3c1c496701f487379b9ee"
+    },
+    {
+      "path": "LICENSE_GUIDE.md",
+      "bytes": 417,
+      "sha256": "c9ee645a7c365ddb0e2ceb0e3b273bcdcee17baa1f1dc9383619a90e0c4bae06"
+    },
+    {
+      "path": "README.md",
+      "bytes": 432,
+      "sha256": "caec0c346fc9a476c10e46b482fbc6c883c19b53a39fce63987aca45a98434b9"
+    },
+    {
+      "path": "docs/CHANGELOG.md",
+      "bytes": 293,
+      "sha256": "47ef8e1d3efb4c0b21f263395133aa72a00b9f5666b14dac52dacfa0ffc59649"
+    },
+    {
+      "path": "docs/FAQ.md",
+      "bytes": 379,
+      "sha256": "d352fde2e4f108f5376f53c0d014b9761322286facd759dd697e2ef930c1e5bc"
+    },
+    {
+      "path": "metadata.json",
+      "bytes": 2182,
+      "sha256": "5bfe825a69554adebab6de26981d215408d38ac6cf6ddc2def08c5d62da55da2"
+    }
+  ]
+}

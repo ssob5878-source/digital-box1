@@ -18,6 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - run: python3 tests/test_flow.py
+      - run: python3 tests/test_nexora_products.py
       - run: python3 tests/test_rc6.py
       - run: python3 tests/test_hosted_preview.py
   postgres-foundation:
@@ -68,7 +69,7 @@ jobs:
           set -eu
           mkdir -p "$RUNNER_TEMP/digital-box-package"
           git archive --format=zip --prefix=DIGITAL-BOX/ --output="$RUNNER_TEMP/digital-box-package/ديجيتال-بوكس-المشروع-الكامل.zip" HEAD DIGITAL-BOX-AQUA-RC6 .github README.md maintenance
-          python -c 'import sys,zipfile; z=zipfile.ZipFile(sys.argv[1]); assert z.testzip() is None; assert len([p for p in z.namelist() if p.endswith("/product.zip")]) == 12' "$RUNNER_TEMP/digital-box-package/ديجيتال-بوكس-المشروع-الكامل.zip"
+          python -c 'import sys,zipfile; z=zipfile.ZipFile(sys.argv[1]); assert z.testzip() is None; assert len([p for p in z.namelist() if p.endswith("/product.zip")]) == 15' "$RUNNER_TEMP/digital-box-package/ديجيتال-بوكس-المشروع-الكامل.zip"
       - uses: actions/upload-artifact@v4
         with:
           name: ديجيتال-بوكس-المشروع-الكامل
