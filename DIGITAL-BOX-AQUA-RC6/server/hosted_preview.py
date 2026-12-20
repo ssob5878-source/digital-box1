@@ -37,8 +37,6 @@ def application(env,start):
     if p=="/catalog.js": return response(start,"200 OK","const catalog = "+json.dumps(CAT,ensure_ascii=False)+";","application/javascript; charset=utf-8")
     if p.startswith("/previews/") and p.split("/")[2] not in CAT_SLUGS:
         return response(start,"404 Not Found",{"error":"Not found"})
-    if not CAT and p=="/10-arabic-ai-prompts.pdf":
-        return response(start,"404 Not Found",{"error":"Not found"})
     if p.startswith("/api/"): return response(start,"503 Service Unavailable",{"error":"Preview only. Private commerce not enabled."})
     # The hosted storefront is a static offer sheet, not the local test shop.
     if p in ("/", "/index.html", "/offers.html"):

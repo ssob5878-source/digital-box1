@@ -25,6 +25,11 @@ class Preview(unittest.TestCase):
         self.assertIn("هدية مجانية مع أي طلب",html)
         self.assertIn("الدفع الإلكتروني مقفل",html)
         self.assertIn("© 2026 Saeed pro",html)
+        self.assertIn("حزم رقمية متكاملة تُصنع لتعمل فوراً", re.sub(r"<[^>]*>", "", html))
+        self.assertIn('href="#products">تصفح المنتجات الرقمية</a>',html)
+        self.assertIn('href="/10-arabic-ai-prompts.pdf">معاينة العينة المجانية</a>',html)
+        self.assertIn("--black:#0d0c0b",html)
+        self.assertIn("--gold:#f1c76d",html)
         self.assertNotRegex(html, r'<(?:form|script|input)\b|/api/|product\.zip')
 
     def test_public_catalog_and_closed_commerce(self):
@@ -35,7 +40,10 @@ class Preview(unittest.TestCase):
         for slug in ("ai","biz","brand","content","engineering","finance","focus","launch","store","study","web","workflow",
                      "ai-business-assistant-kit","smart-business-dashboard","personal-finance-system"):
             self.assertTrue(self.call("/previews/"+slug+"/sample.html")[0]["status"].startswith("404"))
-        self.assertTrue(self.call("/10-arabic-ai-prompts.pdf")[0]["status"].startswith("404"))
+        sample, file_bytes=self.call("/10-arabic-ai-prompts.pdf")
+        self.assertEqual(sample["status"], "200 OK")
+        self.assertEqual(sample["headers"]["Content-Type"], "application/pdf")
+        self.assertTrue(file_bytes.startswith(b"%PDF-"))
         for p in ("//catalog.js","//catalog.json","//previews/ai/sample.html","/previews//ai/sample.html","/catalog.json/","//10-arabic-ai-prompts.pdf"):
             self.assertTrue(self.call(p)[0]["status"].startswith("404"))
         for p in ("/api/register","/api/checkout","/api/grant","/api/admin/confirm"):
