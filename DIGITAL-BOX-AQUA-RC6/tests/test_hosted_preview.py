@@ -55,6 +55,16 @@ class Preview(unittest.TestCase):
             self.assertTrue(label in script,f"Missing storefront label: {label}")
         self.assertFalse("DIGITAL COMMERCE PRO)..." in script)
 
+    def test_guide_order_and_saudi_collection_are_present(self):
+        _, bundled=self.call("/assets/original-store.js")
+        script=bundled.decode()
+        for label in (
+            "dcp-final-package-v3", "دليل «التجارة الرقمية الاحترافية»",
+            "يُحدَّد السعر يدويًا عبر واتساب",
+            "تحويل بنكي سعودي محلي (تأكيد يدوي عبر واتساب)",
+        ):
+            self.assertTrue(label in script,f"Missing manual order label: {label}")
+
     def test_product_covers_are_public_but_other_pngs_are_not(self):
         self.assertEqual(len(PRODUCT_COVERS),6)
         _, bundle=self.call("/assets/original-store.js")

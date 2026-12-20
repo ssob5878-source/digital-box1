@@ -32,15 +32,31 @@ try {
       '\n];\nexport const DIGITAL_SERVICES = ORIGINAL_SERVICES.map(s=>({...s,startingPriceLabel:"عرض سعر يدوي",startingPriceValue:0,currency:"SAR"}));'+
       '\nconst guideSample = ORIGINAL_PRODUCTS.find(p=>p.sampleChapters?.length);\n'+
       'if (!guideSample) throw Error("Original commerce guide sample is missing");\n'+
-      'export const FLAGSHIP_SAMPLE: DigitalProduct = {...guideSample,title:"عينة مجانية من دليل التجارة الرقمية",previewOnly:true};\n';
+      'export const FLAGSHIP_SAMPLE: DigitalProduct = {...guideSample,title:"عينة مجانية من دليل التجارة الرقمية",previewOnly:true};\n'+
+      'const guideOrder = ORIGINAL_PRODUCTS.find(p=>p.id==="dcp-final-package-v3");\n'+
+      'if (!guideOrder) throw Error("Original commerce guide is missing");\n'+
+      'export const FLAGSHIP_GUIDE_ORDER: Pick<DigitalProduct,"id"|"code"|"title"|"priceLabel"|"priceNote"|"paymentMethods"> = {id:guideOrder.id,code:guideOrder.code,title:guideOrder.title,priceLabel:"يُحدَّد السعر يدويًا عبر واتساب"};\n';
   });
   await adapt('src/App.tsx',s=>{
-    s=replaceOne(s,'  DIGITAL_PRODUCTS,','  DIGITAL_PRODUCTS,\n  FLAGSHIP_SAMPLE,');
+    s=replaceOne(s,'  DIGITAL_PRODUCTS,','  DIGITAL_PRODUCTS,\n  FLAGSHIP_SAMPLE,\n  FLAGSHIP_GUIDE_ORDER,');
+    s=replaceOne(s,"            if (flagshipProduct) openOrderForProduct(flagshipProduct);\n            else openGeneralOrder();","            setOrderSelection({ type: 'product', id: FLAGSHIP_GUIDE_ORDER.id });\n            setOrderOpen(true);");
     s=replaceOne(s,'if (flagshipProduct) setSampleProduct(flagshipProduct);','if (flagshipProduct) setSampleProduct(FLAGSHIP_SAMPLE);');
     return replaceOne(s,"setOrderSelection({ type: 'product', id: product.id });","setOrderSelection({ type: 'product', id: product.id === 'focus' ? 'complete' : product.id });");
   });
-  await adapt('src/components/QuickOrderModal.tsx',s=>
-    replaceOne(s,'DIGITAL_PRODUCTS.map((p) => (','DIGITAL_PRODUCTS.filter((p) => p.id !== "focus").map((p) => ('));
+  await adapt('src/components/QuickOrderModal.tsx',s=>{
+    s=replaceOne(s,"  DIGITAL_PRODUCTS,","  DIGITAL_PRODUCTS,\n  FLAGSHIP_GUIDE_ORDER,");
+    s=replaceOne(s,"export interface OrderSelection {","const SAUDI_BANK_TRANSFER = {\n  id: 'saudi-bank-local' as const,\n  name: 'تحويل بنكي سعودي محلي (تأكيد يدوي عبر واتساب)',\n  note: 'تُنسّق طريقة التحويل عبر واتساب، ويُؤكَّد السداد يدويًا قبل التسليم.',\n};\nconst ORDER_COLLECTION_METHODS = [...COLLECTION_METHODS, SAUDI_BANK_TRANSFER];\n\nexport interface OrderSelection {");
+    s=replaceOne(s,"useState<CollectionMethodId>(","useState<CollectionMethodId | typeof SAUDI_BANK_TRANSFER.id>(");
+    s=replaceOne(s,"  const selectedItem = useMemo(() => {","  const guideRequested = initialSelection?.type === 'product' && initialSelection.id === FLAGSHIP_GUIDE_ORDER.id;\n  const orderProducts = useMemo(() => {\n    const catalog = DIGITAL_PRODUCTS.filter(p => p.id !== 'focus');\n    return guideRequested ? [...catalog, FLAGSHIP_GUIDE_ORDER] : catalog;\n  }, [guideRequested]);\n\n  const selectedItem = useMemo(() => {");
+    s=replaceOne(s,"DIGITAL_PRODUCTS.find((p) => p.id === selectedId) ?? DIGITAL_PRODUCTS[0]","orderProducts.find((p) => p.id === selectedId) ?? orderProducts[0]");
+    s=replaceOne(s,"  }, [itemType, selectedId]);","  }, [itemType, orderProducts, selectedId]);");
+    s=replaceOne(s,"(typeof DIGITAL_PRODUCTS)[number] | undefined","(typeof orderProducts)[number] | undefined");
+    s=replaceOne(s,"(typeof DIGITAL_PRODUCTS)[number];","(typeof orderProducts)[number];");
+    s=replaceOne(s,"return COLLECTION_METHODS.filter((m) =>\n          prod.paymentMethods?.includes(m.name)","return ORDER_COLLECTION_METHODS.filter((m) =>\n          m.id === SAUDI_BANK_TRANSFER.id || prod.paymentMethods?.includes(m.name)");
+    s=replaceOne(s,"return COLLECTION_METHODS;","return ORDER_COLLECTION_METHODS;");
+    s=replaceOne(s,"? DIGITAL_PRODUCTS.map((p) => (","? orderProducts.map((p) => (");
+    return replaceOne(s,"{/* Step 2: 5 Collection Methods ONLY */}","{/* Step 2: Manual collection methods */}");
+  });
   await adapt('src/components/HowToOrderSection.tsx',s=>{
     s=replaceOne(s,"              والاستلام مباشرة معك عبر المحادثة الرسمية.\n            </p>",
       "              والاستلام مباشرة معك عبر المحادثة الرسمية.\n            </p>\n            <p className=\"mt-2 text-sm sm:text-base leading-relaxed text-[#A19D94]\">\n              لطلبات السعودية: استخدم زر «تواصل واتساب» لتنسيق طلبك. السداد بتحويل بنكي سعودي محلي، وتُسلَّم الملفات بعد تأكيد التحويل يدويًا.\n            </p>");
