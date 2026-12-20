@@ -7,7 +7,7 @@ for(const a of ['clientA','clientB','reviewer','worker']){pw[a]=crypto.randomByt
 const digest=b=>crypto.createHash('sha256').update(b).digest('hex');
 async function boot(dbPath,ttl=60000){const s=start({dbPath,credentials,ttl,log:()=>{}});servers.push(s);await once(s,'listening');base='http://127.0.0.1:'+s.address().port;return s;}
 async function stop(s){if(s.listening){const done=once(s,'close');s.close();await done;}}
-const post=(route,p,token)=>fetch(base+'/secure/'+route,{method:'POST',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(p)});
+const post=(route,p,token)=>fetch(base+'/secure/'+route,{method:'POST',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...(route==='action'&&p.action==='submit'?{'Idempotency-Key':crypto.randomUUID()}:{})},body:JSON.stringify(p)});
 const action=(token,action,payload={})=>post('action',{action,payload},token);
 async function login(actor){const r=await post('login',{actor,password:pw[actor]});assert.equal(r.status,200);return (await r.json()).token;}
 async function ok(token,a,p,status){const r=await action(token,a,p);assert.equal(r.status,200);const j=await r.json();if(status)assert.equal(j.status,status);return j;}

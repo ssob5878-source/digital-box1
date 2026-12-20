@@ -24,13 +24,21 @@ class Preview(unittest.TestCase):
         self.assertEqual(complete.count('<li>'), 15)
         self.assertIn("هدية مجانية مع أي طلب",html)
         self.assertIn("الدفع الإلكتروني مقفل",html)
-        self.assertIn("© 2026 Saeed pro",html)
+        self.assertIn("© 2026 Saeed pro. جميع الحقوق محفوظة. يُمنع النسخ أو إعادة البيع أو التوزيع دون إذن خطي.", re.sub(r"<[^>]*>", "", html))
         self.assertIn("حزم رقمية متكاملة تُصنع لتعمل فوراً", re.sub(r"<[^>]*>", "", html))
         self.assertIn('href="#products">تصفح المنتجات الرقمية</a>',html)
         self.assertIn('href="/10-arabic-ai-prompts.pdf">معاينة العينة المجانية</a>',html)
         self.assertIn("--black:#0d0c0b",html)
         self.assertIn("--gold:#f1c76d",html)
         self.assertNotRegex(html, r'<(?:form|script|input)\b|/api/|product\.zip')
+        ids=set(re.findall(r'\bid="([^"]+)"',html))
+        destinations=set(re.findall(r'\bhref="([^"]+)"',html))
+        self.assertEqual(destinations, {"/", "#products", "#complete", "/10-arabic-ai-prompts.pdf"})
+        for href in destinations:
+            if href.startswith("#"):
+                self.assertIn(href[1:], ids)
+            else:
+                self.assertEqual(self.call(href)[0]["status"],"200 OK")
 
     def test_public_catalog_and_closed_commerce(self):
         r,b=self.call("/api/catalog");self.assertEqual(json.loads(b),[])

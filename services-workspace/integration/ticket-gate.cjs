@@ -5,7 +5,7 @@ for(const a of ['clientA','clientB','reviewer','worker']){pw[a]=crypto.randomByt
 const hash=x=>crypto.createHash('sha256').update(x).digest('hex');
 async function boot(){s=start({dbPath,credentials,log:x=>logs.push(x)});await once(s,'listening');base='http://127.0.0.1:'+s.address().port;}
 async function stop(){if(s?.listening){const closed=once(s,'close');s.close();await closed;}}
-const post=(p,body,t)=>fetch(base+'/secure/'+p,{method:'POST',headers:{'Content-Type':'application/json',...(t?{Authorization:'Bearer '+t}:{})},body:JSON.stringify(body)});
+const post=(p,body,t)=>fetch(base+'/secure/'+p,{method:'POST',headers:{'Content-Type':'application/json',...(t?{Authorization:'Bearer '+t}:{}),...(p==='action'&&body.action==='submit'?{'Idempotency-Key':crypto.randomUUID()}:{})},body:JSON.stringify(body)});
 const act=(t,action,payload)=>post('action',{action,payload},t);
 async function login(a){const r=await post('login',{actor:a,password:pw[a]});assert.equal(r.status,200);return (await r.json()).token;}
 async function ok(t,a,p){const r=await act(t,a,p);assert.equal(r.status,200);return r.json();}
