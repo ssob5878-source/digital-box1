@@ -1,4 +1,4 @@
-import io, json, os, sys, unittest
+import json, re, sys, unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"server"))
 from hosted_preview import application
@@ -8,16 +8,30 @@ class Preview(unittest.TestCase):
         def start(status,headers): result["status"]=status;result["headers"]=dict(headers)
         body=b"".join(application({"PATH_INFO":path,"REQUEST_METHOD":method},start))
         return result,body
+    def test_sar_offers_without_checkout(self):
+        r,b=self.call("/")
+        self.assertEqual(r["status"],"200 OK")
+        html=b.decode()
+        for route in ("/index.html", "/offers.html"):
+            self.assertEqual(self.call(route)[1], b)
+        for slug, price in {"launch":25,"personal-finance-system":29,"smart-business-dashboard":39,
+                            "ai-business-assistant-kit":45,"complete":99}.items():
+            match=re.search(fr'data-offer="{slug}">(.*?)(?=data-offer=|$)', html, re.S)
+            self.assertIsNotNone(match)
+            self.assertIn(f'data-price-sar="{price}" value="{price}">{price} ر.س</data>', match.group(1))
+        self.assertEqual(html.count('data-price-sar='), 5)
+        complete=re.search(r'<details>(.*?)</details>',html,re.S).group(1)
+        self.assertEqual(complete.count('<li>'), 15)
+        self.assertIn("هدية مجانية مع أي طلب",html)
+        self.assertIn("الدفع الإلكتروني مقفل",html)
+        self.assertIn("© 2026 Saeed pro",html)
+        self.assertNotRegex(html, r'<(?:form|script|input)\b|/api/|product\.zip')
+
     def test_public_catalog_and_closed_commerce(self):
-        r,b=self.call("/");self.assertEqual(r["status"],"200 OK");self.assertIn("معاينة مستضافة فقط".encode(),b)
         r,b=self.call("/api/catalog");self.assertEqual(json.loads(b),[])
         r,b=self.call("/healthz");self.assertFalse(json.loads(b)["sales_enabled"]);self.assertEqual(json.loads(b)["products"],0)
         self.assertEqual(json.loads(self.call("/catalog.json")[1]),[])
         self.assertEqual(self.call("/catalog.js")[1],b"const catalog = [];")
-        html=self.call("/")[1].decode()
-        self.assertIn("${products.length} منتجًا رقميًا",html)
-        self.assertNotIn("[products[1],products[0],products[2]]",html)
-        self.assertIn("لا توجد منتجات معتمدة حاليًا",html)
         for slug in ("ai","biz","brand","content","engineering","finance","focus","launch","store","study","web","workflow",
                      "ai-business-assistant-kit","smart-business-dashboard","personal-finance-system"):
             self.assertTrue(self.call("/previews/"+slug+"/sample.html")[0]["status"].startswith("404"))
