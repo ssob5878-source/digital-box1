@@ -23,20 +23,25 @@ export function entries(catalog) {
     "ai-business-assistant-kit":"مساعد الأعمال بالذكاء الاصطناعي",
     "complete":"الباقة الكاملة",
   };
+  const bundleSlugs = ["focus","launch","personal-finance-system","smart-business-dashboard","ai-business-assistant-kit"];
   return [...Object.keys(prices),"focus"].map(slug=>{
     const p=index[slug];
     if(!p&&slug!=="complete")throw Error("Unrecognized offer: "+slug);
     const bundle=slug==="complete", gift=slug==="focus";
-    const contents=bundle ? catalog.map(e=>({path:e.slug,label:title[e.slug]??e.name,detail:"ضمن الباقة الكاملة"}))
+    const contents=bundle ? bundleSlugs.map(id=>{
+      if(!index[id])throw Error("Missing bundle pack: "+id);
+      return {path:id+"/product.zip",label:title[id]??index[id].name,
+        detail:id==="focus"?"هدية مجانية":"ضمن الباقة الكاملة"};
+    })
        :p.contents.map(path=>({path,label:path.split('/').pop(),detail:"ملف تسليم داخل الحزمة"}));
-    const desc=bundle?"كل الحزم الرقمية في باقة واحدة، ولوحة الإنتاجية هدية.":p.description;
+    const desc=bundle?"تضم الحزم الخمس المعتمدة: أربع حزم مدفوعة، ولوحة الإنتاجية هدية مجانية.":p.description;
     const item={
-      id:slug,code:slug.toUpperCase(),title:title[slug]??p.name,subtitle:bundle?"جميع الحزم":gift?"هدية مع أي طلب":p.category,
+      id:slug,code:slug.toUpperCase(),title:title[slug]??p.name,subtitle:bundle?"الحزم الخمس المعتمدة":gift?"هدية مع أي طلب":p.category,
       category:slug==="ai-business-assistant-kit"?"كتب وأدلة":"قوالب وملفات",
       shortDescription:desc,priceLabel:gift?"هدية مجانية مع أي طلب":prices[slug]+" ر.س",
       priceValue:prices[slug]??0,currency:"SAR",
       priceNote:gift?"تُسلَّم مع طلب مؤكد، وليست للبيع منفردة.":undefined,
-      formats:bundle?["15 حزمة رقمية"]:Array.from(new Set(p.contents.map(f=>f.split(".").pop().toUpperCase()))),
+      formats:bundle?[`${bundleSlugs.length} حزم رقمية`]:Array.from(new Set(p.contents.map(f=>f.split(".").pop().toUpperCase()))),
       hasFreeSample:slug==="ai-business-assistant-kit",
       freeSamplePdfUrl: slug==="ai-business-assistant-kit"?"/10-arabic-ai-prompts.pdf":undefined,
       packageRoot:bundle?"Digital Box":slug,packageContents:contents,
