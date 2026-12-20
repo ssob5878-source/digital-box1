@@ -47,4 +47,14 @@ try {
   process.chdir(stage);
   await build({configFile:false,root:stage,publicDir:false,plugins:[pluginReact(),tailwindcss()],resolve:{alias:{'@':stage},dedupe:['react','react-dom','lucide-react']},
     build:{outDir:out,emptyOutDir:true,sourcemap:false,rollupOptions:{output:{entryFileNames:'assets/original-store.js',chunkFileNames:'assets/original-[hash].js',assetFileNames:'assets/original-store[extname]'}}}});
+  // Add install metadata without altering the archived storefront source.
+  const index=join(out,'index.html');
+  const installHead=[
+    '    <meta name="theme-color" content="#0B0B0D" />',
+    '    <link rel="manifest" href="/manifest.webmanifest" />',
+    '    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />',
+    '    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />',
+    '    <script src="/pwa-register.js" defer></script>',
+  ].join('\n');
+  await writeFile(index,replaceOne(await text(index),'  </head>',installHead+'\n  </head>'));
 } finally {process.chdir(root);await rm(stage,{recursive:true,force:true});}

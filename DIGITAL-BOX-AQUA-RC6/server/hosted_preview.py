@@ -17,6 +17,14 @@ STORE_ASSETS={
     "/assets/original-store.js": ("generated/assets/original-store.js","text/javascript; charset=utf-8"),
     "/assets/original-store.css": ("generated/assets/original-store.css","text/css; charset=utf-8"),
 }
+PWA_ASSETS={
+    "/manifest.webmanifest":"application/manifest+json",
+    "/icon-192.png":"image/png",
+    "/icon-512.png":"image/png",
+    "/apple-touch-icon.png":"image/png",
+    "/pwa-register.js":"text/javascript; charset=utf-8",
+    "/sw.js":"text/javascript; charset=utf-8",
+}
 # Explicit release allowlist; draft products stay private.
 APPROVED_SLUGS=frozenset()
 SOURCE_CATALOG=json.loads((PUBLIC/"catalog.json").read_text(encoding="utf-8"))
@@ -61,6 +69,11 @@ def application(env,start):
         return response(start,"404 Not Found",{"error":"Not found"})
     if p in ("/", "/index.html", "/offers.html"):
         return response(start,"200 OK",(ORIGINAL/"generated/index.html").read_bytes(),"text/html; charset=utf-8")
+    if p in PWA_ASSETS:
+        file=(PUBLIC/p.lstrip("/")).resolve()
+        if not file.is_relative_to(PUBLIC) or not file.is_file():
+            return response(start,"404 Not Found",{"error":"Not found"})
+        return response(start,"200 OK",file.read_bytes(),PWA_ASSETS[p])
     asset=STORE_ASSETS.get(p)
     if p in PRODUCT_COVERS:
         asset=(p.lstrip("/"),"image/png")

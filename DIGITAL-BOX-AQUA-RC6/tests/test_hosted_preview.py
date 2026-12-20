@@ -1,4 +1,4 @@
-import hashlib, json, sys, unittest
+import hashlib, json, struct, sys, unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"server"))
 from hosted_preview import ORIGINAL, PRODUCT_COVERS, application
@@ -61,6 +61,32 @@ class Preview(unittest.TestCase):
                     for quote in map(chr, (34, 39, 96))
                 ), f"Incorrect driveFileKey or imageUrl: {path}")
         self.assertTrue(self.call("/src/assets/images/unlisted.png")[0]["status"].startswith("404"))
+
+    def test_pwa_install_resources(self):
+        result, html=self.call("/")
+        self.assertEqual(result["status"],"200 OK")
+        for link in (b'rel="manifest" href="/manifest.webmanifest"', b'href="/icon-192.png"',
+                     b'href="/apple-touch-icon.png"', b'src="/pwa-register.js" defer'):
+            self.assertTrue(link in html,link)
+        result, body=self.call("/manifest.webmanifest")
+        self.assertEqual(result["status"],"200 OK")
+        self.assertEqual(result["headers"]["Content-Type"],"application/manifest+json")
+        manifest=json.loads(body)
+        self.assertEqual({k:manifest[k] for k in ("name","display","dir","background_color","start_url","scope")},
+                         {"name":"ديجيتال بوكس","display":"standalone","dir":"rtl","background_color":"#0B0B0D","start_url":"/","scope":"/"})
+        self.assertEqual({i["src"]:i["sizes"] for i in manifest["icons"]},
+                         {"/icon-192.png":"192x192","/icon-512.png":"512x512"})
+        for path, size in (("/icon-192.png",192),("/icon-512.png",512),("/apple-touch-icon.png",180)):
+            result, body=self.call(path)
+            self.assertEqual(result["status"],"200 OK")
+            self.assertEqual(result["headers"]["Content-Type"],"image/png")
+            self.assertEqual(body[:8],b"\x89PNG\r\n\x1a\n")
+            self.assertEqual(struct.unpack(">II",body[16:24]),(size,size))
+        for path in ("/pwa-register.js","/sw.js"):
+            result, _=self.call(path)
+            self.assertEqual(result["status"],"200 OK")
+            self.assertIn("javascript",result["headers"]["Content-Type"])
+        self.assertTrue(self.call("/other.webmanifest")[0]["status"].startswith("404"))
 
     def test_public_catalog_and_closed_commerce(self):
         r,b=self.call("/api/catalog");self.assertEqual(json.loads(b),[])
